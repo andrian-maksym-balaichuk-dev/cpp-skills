@@ -23,7 +23,8 @@ The repo's style wins (`repo-style`): AGENTS.md, `.clang-format`, `.clang-tidy`,
 
 ## Layout
 - Tabs (width 4), Allman braces, 120 columns, indented namespaces, `a::b::c`.
-- Braces on every `if`, `for`, `while`; a tiny loop may be one line.
+- Braces on every `if`, `for`, `while`, on their own lines; never a loop body on the loop's line.
+- Loop counters and sizes are `std::size_t` where the values allow it.
 - Parenthesise each comparison in a compound condition, and ternary conditions.
 
 ## Functions and interfaces
@@ -43,7 +44,10 @@ The repo's style wins (`repo-style`): AGENTS.md, `.clang-format`, `.clang-tidy`,
 - Expected failure is a value (`optional`, `expected`); unexpected failure throws. Destructors never throw. `assert` is for programmer errors, never input validation.
 - Validate external input before narrowing or indexing.
 
+## Output
+C++23: `std::print`/`println`. Older standards: what the project already uses (`iostream`; `std::format` from C++20).
+
 ## Modern C++ (when the standard allows)
-ranges over raw search loops, `std::format`/`print`, `span`, `expected`, concepts over SFINAE, `std::numbers`, defaulted `<=>`.
+ranges over raw search loops, `std::format`, `span`, `expected`, concepts over SFINAE, `std::numbers`, defaulted `<=>`.
 
 Unknown bug: `debugging` first. Speed work: `cpp-benchmark` baseline first. Types and splitting: `cpp-design`. Comments: `code-comments`. Before done: `verify`.

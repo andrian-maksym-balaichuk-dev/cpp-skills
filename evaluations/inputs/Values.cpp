@@ -1,4 +1,5 @@
 #include <algorithm>
+#include <cstddef>
 #include <iostream>
 #include <vector>
 
@@ -18,6 +19,9 @@
 int main()
 {
 	std::vector<int> values;
-	for (int i = 0; i < 50000; ++i) { values.push_back(i % 40000); }
+	for (std::size_t i = 0; i < 50000; ++i)
+	{
+		values.push_back(static_cast<int>(i % 40000));
+	}
 	std::cout << Unique(values).size() << '\n';
 }

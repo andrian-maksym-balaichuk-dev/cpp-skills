@@ -38,7 +38,7 @@ namespace
 
 	[[nodiscard]] bool Run(const bool reserve)
 	{
-		constexpr int Count{ 100000 };
+		constexpr std::size_t Count{ 100000 };
 		Meter meter;
 		bool valid{};
 		{
@@ -47,7 +47,10 @@ namespace
 			{
 				values.reserve(Count);
 			}
-			for (int i = 0; i < Count; ++i) { values.push_back(i); }
+			for (std::size_t i = 0; i < Count; ++i)
+			{
+				values.push_back(static_cast<int>(i));
+			}
 			const auto bytes = meter.Live;
 			values.clear();
 			valid = values.empty() && (bytes >= Count * sizeof(int)) && (meter.Live == bytes);

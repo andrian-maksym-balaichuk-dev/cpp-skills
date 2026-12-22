@@ -35,7 +35,7 @@ AlignTrailingComments: true
 
 AllowAllParametersOfDeclarationOnNextLine: false
 
-AllowShortBlocksOnASingleLine: Always
+AllowShortBlocksOnASingleLine: Empty
 
 AllowShortCaseLabelsOnASingleLine: true
 
@@ -43,7 +43,7 @@ AllowShortFunctionsOnASingleLine: Empty
 
 AllowShortIfStatementsOnASingleLine: false
 
-AllowShortLoopsOnASingleLine: true
+AllowShortLoopsOnASingleLine: false
 
 AlwaysBreakBeforeMultilineStrings: false
 
