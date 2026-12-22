@@ -1,18 +1,28 @@
 ---
 name: cpp-design
-description: "Use when designing C++ architecture: module boundaries, dependency direction, ownership changes, new providers or plugins, splitting components."
+description: "Use when deciding classes, structs or functions: SOLID, splitting a large class, reuse, inheritance, or too many small types."
 effort: high
 ---
 
 # C++ Design
 
-Start with one real caller and one failure path. State inputs, output, owners, valid states, lifetime, error behavior and hot-path cost. Find public ABI and serialized fields before touching them.
+Fewest types that keep every invariant safe. Decide in this order:
 
-1. Sketch the smallest change inside existing boundaries and compare one alternative: dependency direction, testability, memory, migration cost. Take the simpler one that satisfies the caller.
-2. Separate policy from mechanism: decide what to do, translate it, execute it. Skip this for a two-function utility.
-3. Interchangeable providers: one registry, capabilities defined as real operations, unsupported requests rejected before side effects, one contract test run against every provider. No scattered name checks or boolean mode flags.
-4. Prefer values and composition. Templates for compile-time variation, virtual dispatch for real runtime selection. Weigh code size and build time.
-5. Add an abstraction only at an actual substitution boundary. Keep domain types free of I/O and serialization.
-6. Apply SOLID, KISS, DRY and YAGNI as judgment, not ceremony; register implementations instead of growing boolean flags. Public contract changes: `cpp-api`.
+1. An existing type changes for the same reason: extend or reuse it. Search first.
+2. Nothing kept between calls: free function.
+3. Values that travel together, no invariant: one `struct`. Not for a single local use. A named result still beats `pair` or `tuple`.
+4. Invariant, resource or shared state: `class` with private data. A member only if it needs the representation.
+5. Split when there are two reasons to change, separate method groups use separate fields, or a part needs its own lifetime, lock or test. Never by line count, or when the halves always change together.
+6. Extract at the second real use that changes for the same reason. Similar code with different reasons stays apart.
+7. Interface only for a second implementation or an I/O boundary.
 
-Deliver a short decision, the change, and a test of the key invariant. Record a decision note only if it constrains later work.
+SOLID, applied as checks:
+- **S:** describe the class without "and".
+- **O:** a new variant is a new registration, not edits across callers. A closed set stays an `enum class` with an exhaustive `switch`.
+- **L:** an override accepts no less and promises no less; otherwise do not inherit.
+- **I:** callers do not depend on operations they never call; a concept or `span` often suffices.
+- **D:** pass dependencies in through the constructor; policy does not create its I/O.
+
+Reuse by composition; a template or concept for one algorithm over several types; inheritance only for substitution.
+
+Before done: for each new type name its invariant, what it owns or its second user. If there is none, remove it.

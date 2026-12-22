@@ -46,4 +46,4 @@ Local rules (AGENTS.md, `.clang-format`, `.clang-tidy`, neighboring code) win. K
 ## Modern C++ (when the standard allows)
 ranges over raw search loops, `std::format`/`print`, `span`, `expected`, concepts over SFINAE, `std::numbers`, defaulted `<=>`.
 
-Unknown bug: `cpp-debugging` first. Speed work: `cpp-benchmark` baseline first. Comments: `code-comments`. Before done: `verify`.
+Unknown bug: `cpp-debugging` first. Speed work: `cpp-benchmark` baseline first. Types and splitting: `cpp-design`. Comments: `code-comments`. Before done: `verify`.
