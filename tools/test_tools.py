@@ -11,16 +11,18 @@ def run(name, *args, message=""):
 
 class ToolsTest(unittest.TestCase):
     def test_install(self):
+        total = len(list(tools.parent.glob("skills/*/SKILL.md")))
         with tempfile.TemporaryDirectory() as work:
             for folder in (".claude", ".agents", ".github"):
                 dest = Path(work) / folder / "skills"
                 self.assertEqual(run("install.py", dest, "--dry-run").returncode, 0)
                 self.assertFalse(dest.exists())
-                self.assertEqual(run("install.py", dest, "cpp-memory").returncode, 0)
-                self.assertEqual(len(list(dest.rglob("SKILL.md"))), 1)
+                self.assertEqual(run("install.py", dest, "cpp-code", "git-commit").returncode, 0)
+                self.assertEqual(len(list(dest.rglob("SKILL.md"))), 2)
+                self.assertTrue((dest / "cpp-code/assets/.clang-format").is_file())
                 for _ in range(2):
                     self.assertEqual(run("install.py", dest).returncode, 0)
-                    self.assertEqual(len(list(dest.rglob("SKILL.md"))), 7)
+                    self.assertEqual(len(list(dest.rglob("SKILL.md"))), total)
                 file = dest / "cpp-code/SKILL.md"
                 file.write_text("custom", encoding="utf-8")
                 self.assertNotEqual(run("install.py", dest).returncode, 0)
