@@ -13,7 +13,8 @@ Mark trust boundaries and what an attacker controls.
 3. UB to hunt: out of bounds, use after free, uninitialized read, signed overflow, bad shift, misalignment, strict aliasing.
 4. Processes and paths: argument vectors, never shell strings; resolve paths and keep them inside the allowed root.
 5. Secrets never logged or committed.
-6. Fuzz parsers (libFuzzer with ASan and UBSan), keep crashing inputs as regression tests.
-7. Harden where supported: warnings as errors, `-D_FORTIFY_SOURCE`, stack protector, PIE, RELRO, libc++/libstdc++ assertions.
+6. Fuzz parsers (libFuzzer with ASan and UBSan), keep crashing inputs as regression tests (`./fuzz crash-file` replays). Fuzz on Linux: Apple Clang ships no libFuzzer.
+7. Harden release builds, one flag group at a time:
+   `-Wall -Wformat=2 -Wconversion -Wimplicit-fallthrough -fstack-protector-strong -fstack-clash-protection -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=3` (needs `-O1`+, not with ASan), `-D_GLIBCXX_ASSERTIONS` or `-D_LIBCPP_HARDENING_MODE=_LIBCPP_HARDENING_MODE_FAST` (libc++ 18+), `-fPIE -pie`; Linux only: `-Wl,-z,relro,-z,now,-z,noexecstack`.
 
 Report attacker input, impact, fix and test. Separate proven from theoretical.

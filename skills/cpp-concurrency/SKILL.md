@@ -16,4 +16,4 @@ First list the shared mutable state, its owner and what protects it. Prefer not 
 - Lazy init with function statics or `std::call_once`, not hand-made double check.
 - False sharing and contention are performance claims: measure them.
 
-Test with latches or barriers, repeat many times, run TSan in its own build. A clean run is not proof.
+Test with latches or barriers, repeat many times, run TSan in its own build with all code instrumented; raise `TSAN_OPTIONS=history_size=7` when a stack cannot be restored. A clean run is not proof.

@@ -10,6 +10,7 @@ Follow the neighboring harness. A bug fix starts with a test that fails without 
 - `<Unit>Test.cpp`, names `GivenXWhenYThenZ`, one behavior each, `// Given`, `// When`, `// Then` sections.
 - Reuse fixtures; `TEST_P` or tables for many inputs; `static_assert` for type properties.
 - Cover normal, empty, boundary (below, at, above), malformed, repeated use and cleanup.
+- GoogleTest: no underscores in suite or test names; `ASSERT_*` returns early, so cleanup belongs in RAII or `TearDown`. Replay saved fuzz inputs in CI.
 - Test the public API, not `detail`. Checks must stay active in Release.
 - Deterministic seeds, print failing input. Coordinate threads with latches or barriers, never sleeps.
 - Interchangeable implementations share a contract test. Libraries: clean `find_package` consumer, headers compile alone, header-only links two translation units.

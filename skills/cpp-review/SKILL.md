@@ -17,4 +17,6 @@ Correctness before formatting. Follow external input through conversion, mutatio
 5. Unbounded allocation, needless copies, N+1 work, hidden I/O. Label unmeasured performance claims as hypotheses.
 6. Missing test that would let a specific regression through.
 
-Report findings by impact: `file:line`, triggering input or interleaving, consequence, smallest fix, test. Separate verified from suspected. No findings: say what was checked and what risk remains. Do not pad the list. Style only when a local rule is broken.
+Also flag generality nobody needs yet, and ask of each test: would it fail if the code broke?
+
+Report findings by impact: `file:line`, triggering input or interleaving, consequence, smallest fix, test. Separate verified from suspected. No findings: say what was checked and what risk remains. Say which parts were not reviewed. Do not pad the list. Style only when a local rule is broken.

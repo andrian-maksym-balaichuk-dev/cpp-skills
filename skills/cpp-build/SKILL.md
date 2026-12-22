@@ -16,6 +16,9 @@ Read `CMakePresets.json`, the lockfile or recipe, and existing targets first. Us
 
 Ninja and Meson: use the project's build directory, `meson setup/compile/test`; vcpkg: edit the manifest `vcpkg.json` and keep the baseline pinned.
 
+Conan 2: `conan profile detect` once, then `conan install . --build=missing -s build_type=Debug` and use the generated `conan-*` preset (CMake 3.23+) or `-DCMAKE_TOOLCHAIN_FILE=.../conan_toolchain.cmake`.
+Version floors: workflow presets 3.25, `ctest --test-dir` 3.20. `CMakeUserPresets.json` is personal; do not commit it. `ctest` exits 0 with zero matches: add `--no-tests=error` (3.26).
+
 ## Errors
 - Fix the first error only, then rebuild.
 - Templates: find the first line in project code and the failed constraint.

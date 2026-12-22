@@ -10,6 +10,7 @@ effort: high
 2. Record compiler, flags, CPU, OS, revision, seed and cache state. Keep cold/warm and input sizes separate.
 3. Release build with symbols. `steady_clock` or the project harness, consume outputs, warm up. Keep setup, I/O and teardown outside the timed region unless they are the metric.
 4. Alternate baseline and candidate (ABBA) over several rounds in fresh processes. Keep raw samples.
+   Google Benchmark: `--benchmark_repetitions=10 --benchmark_enable_random_interleaving=true`; compare with `tools/compare.py benchmarks old new` (its U test needs 9+ repetitions). Store a result in a local, then `DoNotOptimize` it. `UseRealTime()` for threaded code.
 5. Report median, spread, percentiles when latency matters, sample count and units. A difference within noise is inconclusive: reject the change.
 6. Prove equal outputs on every workload, against a simple reference when possible. Include a pathological input.
 
