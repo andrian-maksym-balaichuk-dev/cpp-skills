@@ -2,7 +2,7 @@
 
 **Production-grade C++ engineering skills for performance-critical, cross-platform systems, plus git workflows, as one plugin for Claude Code, Codex and GitHub Copilot.** House style and style checks, design, review, memory, performance, testing, build and history search.
 
-[C++ style guide](docs/style.md) · [Try the memory example](#where-did-the-memory-go) · [Install](#install) · [Lessons learned](docs/lessons.md)
+[C++ style guide](docs/style.md) · [Contributing](AGENTS.md) · [Try the memory example](#where-did-the-memory-go) · [Install](#install) · [Lessons learned](docs/lessons.md)
 
 ## Where did the memory go?
 
@@ -28,7 +28,8 @@ The old and new buffers briefly coexist during growth. Clearing the vector keeps
 | Skill | Question it answers |
 |---|---|
 | [cpp-code](skills/cpp-code/SKILL.md) | How should this change fit the house style and surrounding C++? |
-| [cpp-design](skills/cpp-design/SKILL.md) | Who owns the resource and what can callers rely on? |
+| [cpp-architecture](skills/cpp-architecture/SKILL.md) | Where does this belong and which way do dependencies point? |
+| [cpp-design](skills/cpp-design/SKILL.md) | Does this need a new type, and how should it split? |
 | [cpp-review](skills/cpp-review/SKILL.md) | What input or interleaving breaks this change? |
 | [cpp-debugging](skills/cpp-debugging/SKILL.md) | What is the actual cause? |
 | [cpp-concurrency](skills/cpp-concurrency/SKILL.md) | Who shares this state and how does it shut down? |
@@ -49,7 +50,7 @@ The old and new buffers briefly coexist during growth. Clearing the vector keeps
 | [git-commit](skills/git-commit/SKILL.md) | What goes in this commit and how is it described? |
 | [git-search](skills/git-search/SKILL.md) | Where is it used, and which commit changed it? |
 
-Skills stay small: only the description is listed until a skill is used. `effort` hints (low for git and checks, high for design, debugging, review, memory, performance, benchmark, concurrency, security and API) are read by Claude Code. Codex and Copilot are expected to ignore them (not verified) and use the model and effort you pick. No model is pinned.
+Skills stay small: only the description is listed until a skill is used. `effort` hints (low for git and checks, high for architecture, design, debugging, review, memory, performance, benchmark, concurrency, security and API) are read by Claude Code. Codex and Copilot are expected to ignore them (not verified) and use the model and effort you pick. No model is pinned.
 
 [cpp-code/assets](skills/cpp-code/assets/) holds the `.clang-format`, `.clang-tidy` and `.editorconfig` the style refers to.
 

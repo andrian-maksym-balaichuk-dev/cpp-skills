@@ -1,17 +1,37 @@
-# Lessons from the examples
+# Lessons
+
+Confirmed in this repository, in the [cpp-lessons](../skills/cpp-lessons/SKILL.md) format.
 
 ## A cleared vector still owns storage
 
-**Scope** — A growing C++20 pmr::vector<int> using the counting resource in [Memory.cpp](../examples/Memory.cpp).
+- **Scope:** growing `std::pmr::vector<int>`, C++20; measured with GCC 14.2 and libstdc++ on Linux.
+- **Symptom:** after 100,000 pushes and `clear()`, 524,288 requested bytes stay live.
+- **Cause:** `clear()` keeps capacity; old and new buffers overlap during growth.
+- **Change:** reserve once when the size is known. Reserving an untrusted upper bound can raise the peak.
+- **Guard:** `python3 tools/check.py` checks bytes after clear and zero after destruction.
+- **Revisit:** allocator or container changes.
 
-**Observation** — After 100,000 pushes and clear(), the growing vector still held 524,288 requested bytes in one GCC 14.2 Linux run. The live count returned to zero at destruction.
+## Bisect blames the wrong commit when the test is missing
 
-**Cause** — clear() removed the elements and retained capacity. During growth, the old and new allocations overlapped.
+- **Scope:** `git bisect run` with a filtered test, seen with CTest.
+- **Symptom:** commits older than the test are marked good or bad instead of skipped.
+- **Cause:** a filter that matches nothing exits 0; `--no-tests=error` turns it into "bad".
+- **Change:** exit 125 when the test does not exist.
+- **Guard:** scratch repository where one middle commit has no test; bisect must not mark it.
+- **Revisit:** the runner gains a distinct "no tests" exit code.
 
-**Decision** — Reserve once when the exact size is known. Reuse the buffer for repeated equal workloads. For a rare oversized batch, consider a shorter ownership scope. Reserving an untrusted upper bound can make the peak worse.
+## `git log -L :Name:file` misses indented functions
 
-**Guard** — Run `python3 tools/check.py`. Check retained bytes after clear and zero after destruction. Revisit when the allocator or container changes. Growth factors vary by library.
+- **Scope:** code with indented namespace bodies, with and without `diff=cpp`.
+- **Symptom:** `fatal: -L parameter 'Name' ... no match`.
+- **Change:** use `-L <start>,<end>:file`.
+- **Guard:** run it on any function inside an indented namespace.
+- **Revisit:** a Git release that matches indented definitions.
 
-## Record your own lesson
+## Homebrew LLVM sanitizer binaries hang on macOS
 
-Keep project-specific observations in the consuming project. Include the failing input, measured cause, smallest change, regression command and condition for revisiting it. Never transfer private logs into a public example.
+- **Scope:** Apple M4, Homebrew LLVM 21, Darwin 27.
+- **Symptom:** ASan and libFuzzer binaries hang; TSan crashes.
+- **Change:** use `/usr/bin/clang++` for ASan and TSan; fuzz on Linux, since Apple Clang has no libFuzzer.
+- **Guard:** build a trivial program with `-fsanitize=address` and run it with a time limit.
+- **Revisit:** LLVM or macOS upgrade.
