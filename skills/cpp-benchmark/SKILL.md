@@ -1,0 +1,16 @@
+---
+name: cpp-benchmark
+description: "Use to measure or compare C++ speed: A/B runs, baselines, Google Benchmark or custom harness, noise, percentiles, proving a speedup."
+effort: high
+---
+
+# C++ Benchmark
+
+1. Define the user-visible metric and a correctness oracle. Freeze the baseline revision and inputs.
+2. Record compiler, flags, CPU, OS, revision, seed and cache state. Keep cold/warm and input sizes separate.
+3. Release build with symbols. `steady_clock` or the project harness, consume outputs, warm up. Keep setup, I/O and teardown outside the timed region unless they are the metric.
+4. Alternate baseline and candidate (ABBA) over several rounds in fresh processes. Keep raw samples.
+5. Report median, spread, percentiles when latency matters, sample count and units. A difference within noise is inconclusive: reject the change.
+6. Prove equal outputs on every workload, against a simple reference when possible. Include a pathological input.
+
+Return the command, environment, per-case results and keep or revert. Report regressions even if the average improves. One machine proves nothing general. No timing thresholds on shared CI.

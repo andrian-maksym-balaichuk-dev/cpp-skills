@@ -1,17 +1,17 @@
 ---
 name: cpp-performance
-description: "Use when C++ is slow or must get faster: latency or throughput regressions, hot paths, cache effects, build time, benchmarks."
+description: "Use when C++ is slow or must get faster: profiling, hot paths, cache and data layout, allocations, latency, build time."
 effort: high
 ---
 
 # C++ Performance
 
-Define the user-visible metric and a correctness oracle first. Record compiler, flags, CPU, OS, revision, input seed and cache state. Keep cold/warm and input sizes separate.
+Get a baseline with `cpp-benchmark` before editing. Profile; do not guess.
 
-1. Reproduce in Release with symbols. Profile before editing. Separate amount of work (items visited, processes started) from cost per item. Keep setup, I/O and teardown out of the timed region unless they are the metric.
-2. State a mechanism and what would disprove it. Verify it directly (allocation counts, counters), not only by time.
-3. Fixed inputs, `steady_clock` or the project harness, consume outputs, warm up, interleave baseline and candidate over several rounds. Keep raw samples; report median, spread, count, units. A difference within noise is inconclusive.
-4. Prove outputs are equivalent for every workload, against a simple reference when possible.
-5. Check memory, tail latency and a pathological input. Report regressions even if the average improves.
+1. Reduce work first: algorithm, complexity, items visited, processes started. Micro-optimization comes after.
+2. Data layout and cache locality: contiguous storage, hot fields together, fewer indirections.
+3. Hot paths: no needless allocation, copy, lock or formatting; choose dispatch outside the loop; make branches predictable.
+4. State a mechanism and what would disprove it; verify with counters or allocation counts, not time alone.
+5. Check memory, tail latency and a pathological input.
 
-Return the command, environment, per-case results, correctness evidence and keep or revert. One machine does not prove a general speedup. No timing thresholds on shared CI.
+Keep a change only if it beats noise with identical outputs; otherwise revert.

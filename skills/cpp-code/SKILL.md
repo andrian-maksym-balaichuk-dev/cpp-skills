@@ -1,6 +1,6 @@
 ---
 name: cpp-code
-description: "Use when writing or refactoring C++: naming, layout, files, API, ownership, switch and enums, errors, modern C++. House style: PascalCase, tabs, Allman braces."
+description: "Use when writing or refactoring C++: naming, layout, files, ownership, switch and enums, errors, modern C++. House style: PascalCase, tabs, Allman braces."
 ---
 
 # C++ Code
@@ -46,4 +46,4 @@ Local rules (AGENTS.md, `.clang-format`, `.clang-tidy`, neighboring code) win. K
 ## Modern C++ (when the standard allows)
 ranges over raw search loops, `std::format`/`print`, `span`, `expected`, concepts over SFINAE, `std::numbers`, defaulted `<=>`.
 
-Comments: `code-comments`. Before done: `verify`.
+Unknown bug: `cpp-debugging` first. Speed work: `cpp-benchmark` baseline first. Comments: `code-comments`. Before done: `verify`.

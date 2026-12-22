@@ -1,0 +1,19 @@
+---
+name: cpp-concurrency
+description: "Use for C++ threads, mutexes, atomics, coroutines or thread pools: races, deadlocks, shutdown, cancellation, shared state."
+effort: high
+---
+
+# C++ Concurrency
+
+First list the shared mutable state, its owner and what protects it. Prefer not sharing: immutable data, per-thread state, message passing.
+
+- `std::scoped_lock` for several mutexes; one documented lock order. No callbacks, I/O or waiting under a lock.
+- Condition variables wait with a predicate.
+- Atomics for single values; keep default ordering unless a measurement justifies weaker and the pairing is written down. `volatile` is not synchronization.
+- Threads have an owner: `std::jthread` and `stop_token`, or explicit join. No `detach`.
+- Define shutdown: stop accepting, cancel, drain or drop, join. Callbacks must not outlive what they capture.
+- Lazy init with function statics or `std::call_once`, not hand-made double check.
+- False sharing and contention are performance claims: measure them.
+
+Test with latches or barriers, repeat many times, run TSan in its own build. A clean run is not proof.

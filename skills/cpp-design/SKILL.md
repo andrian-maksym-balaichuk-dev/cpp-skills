@@ -1,6 +1,6 @@
 ---
 name: cpp-design
-description: "Use when designing C++ architecture or APIs: module boundaries, ownership changes, new providers or plugins, splitting components, public contract or ABI review."
+description: "Use when designing C++ architecture: module boundaries, dependency direction, ownership changes, new providers or plugins, splitting components."
 effort: high
 ---
 
@@ -13,6 +13,6 @@ Start with one real caller and one failure path. State inputs, output, owners, v
 3. Interchangeable providers: one registry, capabilities defined as real operations, unsupported requests rejected before side effects, one contract test run against every provider. No scattered name checks or boolean mode flags.
 4. Prefer values and composition. Templates for compile-time variation, virtual dispatch for real runtime selection. Weigh code size and build time.
 5. Add an abstraction only at an actual substitution boundary. Keep domain types free of I/O and serialization.
-6. Public change: check source and binary compatibility, exception guarantees, exports; compile a downstream caller. Break only if the task requires it, and document migration.
+6. Apply SOLID, KISS, DRY and YAGNI as judgment, not ceremony; register implementations instead of growing boolean flags. Public contract changes: `cpp-api`.
 
 Deliver a short decision, the change, and a test of the key invariant. Record a decision note only if it constrains later work.

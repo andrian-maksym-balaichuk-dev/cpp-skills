@@ -8,12 +8,12 @@ effort: high
 
 Read the diff, its callers, compile flags, tests and project rules. A review is read-only unless fixes were requested.
 
-Follow external input through conversion, mutation, callbacks and destruction. Check in order:
+Correctness before formatting. Follow external input through conversion, mutation, callbacks and destruction. Check in order:
 
 1. Ranges, overflow before widening, signed conversion, out of bounds, invalid enum values.
 2. Dangling views, reallocation invalidation, use after move, exception paths, partial construction, cancellation.
 3. Races, lock order, callbacks under lock, shutdown, thread-local reuse.
-4. API, minimum standard, exports, ABI, serialized data, error semantics.
+4. Architecture (dependency direction, leaked boundaries), API, minimum standard, exports, ABI, serialized data, error semantics.
 5. Unbounded allocation, needless copies, N+1 work, hidden I/O. Label unmeasured performance claims as hypotheses.
 6. Missing test that would let a specific regression through.
 

@@ -15,4 +15,6 @@ Fix the workload, platform, allocator, compiler, flags, threads, dataset and bud
 5. ASan/UBSan and leak checks in a separate build, TSan separately. Sanitizer memory is not a baseline. Reproduce before changing ownership.
 6. Change one thing, replay the same work, compare correctness, latency, peak and released memory. Keep only what meets the goal.
 
+Common fixes: value semantics, move or view instead of copy, `reserve`, and an arena or pool only when fragmentation or allocation cost is measured.
+
 Report baseline to candidate with units, phase and scope, the ownership chain, uncertainty and a regression test. RSS alone proves no leak; `clear()` does not free capacity.

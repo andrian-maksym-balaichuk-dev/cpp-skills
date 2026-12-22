@@ -1,6 +1,6 @@
 ---
 name: cpp-build
-description: "Use for CMake, presets, Conan or vcpkg, new targets or dependencies, clang-tidy, sanitizers, and compile or linker errors."
+description: "Use for CMake, presets, Ninja, Meson, Conan or vcpkg, new targets or dependencies, clang-tidy, sanitizers, and compile or linker errors."
 ---
 
 # C++ Build
@@ -13,6 +13,8 @@ Read `CMakePresets.json`, the lockfile or recipe, and existing targets first. Us
 - Warnings are errors where the project says so. A `NOLINT` needs check name and reason.
 - A new dependency needs approval, then goes in the package recipe and the exported config (`find_dependency`).
 - Do not delete a build directory you did not create; prefer `cmake --fresh`.
+
+Ninja and Meson: use the project's build directory, `meson setup/compile/test`; vcpkg: edit the manifest `vcpkg.json` and keep the baseline pinned.
 
 ## Errors
 - Fix the first error only, then rebuild.
