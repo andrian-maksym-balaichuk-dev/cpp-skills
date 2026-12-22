@@ -10,7 +10,7 @@ Narrow by path and type first; read only matching ranges.
 
 | Need | Command |
 |---|---|
-| Text in tree | `rg -n 'Name' -t cpp` (or `git grep -n 'Name'`) |
+| Text in tree | `rg -n 'Name'` (or `git grep -n 'Name'`) |
 | Whole word, files only | `rg -lw 'Name'` |
 | Files by name | `rg --files -g '*Turns*'` |
 | In another revision | `git grep -n 'Name' <rev> -- src` |

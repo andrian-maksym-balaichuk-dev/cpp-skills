@@ -1,11 +1,11 @@
 ---
 name: cpp-code
-description: "Use when writing or refactoring C++: naming, layout, files, ownership, switch and enums, errors, modern C++. House style: PascalCase, tabs, Allman braces."
+description: "Use when writing C++: match the repo's style; house defaults for new code. Naming, files, ownership, enums, errors, modern C++."
 ---
 
 # C++ Code
 
-Local rules (AGENTS.md, `.clang-format`, `.clang-tidy`, neighboring code) win. Keep the project's minimum standard. If it has no style files, offer the ones in `assets/`.
+The repo's style wins (`repo-style`): AGENTS.md, `.clang-format`, `.clang-tidy`, neighboring code. Everything below is the default for new projects or where the repo has no precedent. Keep the project's minimum standard. If it has no style files, offer the ones in `assets/`.
 
 ## Files
 - App: `src/<module>/Unit.h` and `Unit.cpp`. Library: `include/<library>/` public, `src/` private. Test: `UnitTest.cpp`. Add new sources to their target.
@@ -46,4 +46,4 @@ Local rules (AGENTS.md, `.clang-format`, `.clang-tidy`, neighboring code) win. K
 ## Modern C++ (when the standard allows)
 ranges over raw search loops, `std::format`/`print`, `span`, `expected`, concepts over SFINAE, `std::numbers`, defaulted `<=>`.
 
-Unknown bug: `cpp-debugging` first. Speed work: `cpp-benchmark` baseline first. Types and splitting: `cpp-design`. Comments: `code-comments`. Before done: `verify`.
+Unknown bug: `debugging` first. Speed work: `cpp-benchmark` baseline first. Types and splitting: `cpp-design`. Comments: `code-comments`. Before done: `verify`.

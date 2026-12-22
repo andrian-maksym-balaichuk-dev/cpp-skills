@@ -15,7 +15,7 @@ Say why, not what:
 - Order requirements: `Set X before Y; Y reads X`.
 - A workaround, with the tool, version or bug behind it.
 
-One line where possible, next to the dependent code; implementation notes in the `.cpp`. Name things, not `this` or `it`. Never restate names, a `(void)` or visible code. No module-wide patterns, plans, caller lists or remarks about readability.
+One line where possible, next to the dependent code; implementation notes in the implementation file. Name things, not `this` or `it`. Never restate names, a `(void)` or visible code. No module-wide patterns, plans, caller lists or remarks about readability.
 
 Headers, if the project uses Doxygen: a block on every type and function, `/**< */` for unclear fields, `@copydoc` for contract implementations, `@throws` only for real throws.
 
