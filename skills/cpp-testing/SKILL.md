@@ -7,7 +7,7 @@ description: "Use when adding, changing or debugging C++ tests: bug fixes, edge 
 
 Follow the neighboring harness. A bug fix starts with a test that fails without it; never discard local edits to prove that.
 
-- `<Unit>Test.cpp`, names `GivenXWhenYThenZ`, one behavior each, `// Given`, `// When`, `// Then` sections.
+- Where the repo has no convention: `<Unit>Test.cpp`, names `GivenXWhenYThenZ`, one behavior each, `// Given`, `// When`, `// Then` sections.
 - Reuse fixtures; `TEST_P` or tables for many inputs; `static_assert` for type properties.
 - Cover normal, empty, boundary (below, at, above), malformed, repeated use and cleanup.
 - GoogleTest: no underscores in suite or test names; `ASSERT_*` returns early, so cleanup belongs in RAII or `TearDown`. Replay saved fuzz inputs in CI.

@@ -16,7 +16,7 @@ Start with `git status`. Copy the repo's branch names, base branch and merge sty
 - Conflicts: resolve, test, `--continue`; `--abort` to back out.
 - Delete after merge: `git branch -d`.
 
-`main` stands for the base branch: `git symbolic-ref --short refs/remotes/origin/HEAD` shows the default.
+`main` stands for the base branch: `git symbolic-ref --short refs/remotes/origin/HEAD` shows the default (unset: `git remote set-head origin -a`).
 
 PR only when asked: `git push -u origin HEAD`, then the host's tool (`gh pr create`, `glab mr create`). Use the repo's PR template. Title like a commit subject; body: what, why, how tested.
 
