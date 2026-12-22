@@ -29,6 +29,9 @@ The old and new buffers briefly coexist during growth. Clearing the vector keeps
 
 | Skill | Question it answers |
 |---|---|
+| [ground-rules](skills/ground-rules/SKILL.md) | Is this verified, and is this skill or work needed? |
+| [handoff](skills/handoff/SKILL.md) | Can a fresh session continue from here? |
+| [review-feedback](skills/review-feedback/SKILL.md) | Is each review comment right, and what is the reply? |
 | [budget](skills/budget/SKILL.md) | How much should the agent spend: `low`, `medium`, `normal` or `full`? |
 | [app-concept](skills/app-concept/SKILL.md) | What is worth building first? |
 | [task-plan](skills/task-plan/SKILL.md) | What exactly changes, and how is done checked? |
@@ -122,6 +125,16 @@ A project that already has its own `cpp-code`, `git-commit` or similar in `.clau
 [git bisect](https://git-scm.com/docs/git-bisect)
 
 [Evaluation cases](evaluations/) compare an agent with and without the skills.
+
+## Make the ground rules always apply
+
+A skill loads only when the agent picks it. To apply these in every session, add to your project's `AGENTS.md` (Claude Code: put `@AGENTS.md` in `CLAUDE.md`):
+
+```md
+- Do not guess APIs, flags or results: check, or say you don't know.
+- Ask when the answer changes what you build. Ask before subagents or repo-wide work.
+- Load only the skill the task needs; none for trivial changes.
+```
 
 ## Commit messages
 
