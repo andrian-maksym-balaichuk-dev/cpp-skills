@@ -23,6 +23,7 @@ python3 tools/test_tools.py
 - Description: up to 200 characters, starts with "Use", names a trigger no other skill has. It is always loaded.
 - Body: up to 4 KB. Frontmatter: `name`, `description`, optional `effort: low` or `high`. No model pin.
 - Do not assume a build system, layout or platform; detect it. Local project rules win.
+- Give work to tools (search, formatter, codemod, script) and keep their output small.
 - Run every command you write, or say that it comes from documentation.
 - Write in your own words. Add the skill to the README table and the changelog.
 

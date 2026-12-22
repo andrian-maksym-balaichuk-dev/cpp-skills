@@ -8,7 +8,7 @@ effort: low
 
 Commit only when asked.
 
-1. `git status`, `git diff`.
+1. `git status`, `git diff --stat`, then the diff of files you have not seen.
 2. Stage by path, then check `git diff --staged`. No blind `git add -A`; never secrets or build output.
 3. One logical change per commit, passing build and tests.
 

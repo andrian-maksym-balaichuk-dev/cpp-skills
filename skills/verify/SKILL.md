@@ -13,4 +13,6 @@ Take commands from AGENTS.md, then CI, then the build files (C++: `cpp-build` li
 4. The repo's formatter on changed files, only if it configures one.
 5. Packaging change: build the package.
 
+Keep logs out of context: `cmd >/tmp/step.log 2>&1 || { grep -nm20 -iE 'error|fail' /tmp/step.log; tail -n 20 /tmp/step.log; false; }`. Open more only if that does not explain it.
+
 Skip what the project lacks and say so. Report every failure and skipped step. Compiled is not tested.

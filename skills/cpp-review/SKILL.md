@@ -6,7 +6,7 @@ effort: high
 
 # C++ Review
 
-Read the diff, its callers, compile flags, tests and project rules. A review is read-only unless fixes were requested.
+Read the diff, its callers, compile flags, tests and project rules. Start with `git diff --stat`, skip generated and vendored files, then read hunks and their callers. A review is read-only unless fixes were requested.
 
 Correctness before formatting. Follow external input through conversion, mutation, callbacks and destruction. Check in order:
 

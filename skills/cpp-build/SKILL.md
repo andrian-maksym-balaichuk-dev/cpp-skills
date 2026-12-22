@@ -30,7 +30,7 @@ Conan 2: `conan profile detect` once, then `conan install . --build=missing -s b
 Version floors: workflow presets 3.25, `ctest --test-dir` 3.20, `cmake --fresh` 3.24. `CMakeUserPresets.json` is personal; do not commit it. `ctest` exits 0 with zero matches: add `--no-tests=error`.
 
 ## Errors
-- Fix the first error only, then rebuild.
+- Fix the first error only, then rebuild. Send build output to a file and search it; do not print it all.
 - Templates: find the first line in project code and the failed constraint.
 - Undefined reference: is the source in the target, the library linked, the template visible, the signature identical?
 - Duplicate symbol: definition in a header without `inline`.

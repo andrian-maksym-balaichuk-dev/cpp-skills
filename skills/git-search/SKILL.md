@@ -5,7 +5,7 @@ description: "Use to find code, usages or history: who changed a line, when a sy
 
 # Git Search
 
-Narrow by path and type first; read only matching ranges.
+Narrow by path and type first; list files (`-l`) or count (`-c`) before printing matches, and read only matching ranges.
 
 | Need | Command |
 |---|---|

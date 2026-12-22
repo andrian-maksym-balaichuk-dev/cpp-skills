@@ -50,4 +50,6 @@ C++23: `std::print`/`println`. Older standards: what the project already uses (`
 ## Modern C++ (when the standard allows)
 ranges over raw search loops, `std::format`, `span`, `expected`, concepts over SFINAE, `std::numbers`, defaulted `<=>`.
 
+Format with the repo's formatter, not by hand.
+
 Unknown bug: `debugging` first. Speed work: `cpp-benchmark` baseline first. Types and splitting: `cpp-design`. Comments: `code-comments`. Before done: `verify`.
