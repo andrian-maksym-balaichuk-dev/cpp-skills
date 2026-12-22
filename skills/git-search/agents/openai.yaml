@@ -1,4 +1,0 @@
-interface:
-  display_name: "Git Search"
-  short_description: "Search code and history"
-  default_prompt: "Use $git-search on this task and follow the project conventions."

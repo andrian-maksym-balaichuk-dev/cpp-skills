@@ -1,4 +1,0 @@
-interface:
-  display_name: "C++ Review"
-  short_description: "Find correctness and lifetime bugs"
-  default_prompt: "Use $cpp-review on this task and follow the project conventions."

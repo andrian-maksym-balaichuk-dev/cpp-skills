@@ -16,8 +16,6 @@ for name in sorted(set(args.names or available)):
     folder = available[name].parent
     for origin in sorted(path for path in folder.rglob("*") if path.is_file()):
         relative = origin.relative_to(folder)
-        if relative.parts[0] == "agents":
-            continue
         file = args.destination / name / relative
         parts = [file, *file.parents][: len(relative.parts) + 1]
         if any(part.is_symlink() for part in parts):

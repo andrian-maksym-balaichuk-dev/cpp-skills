@@ -1,4 +1,0 @@
-interface:
-  display_name: "C++ Lessons"
-  short_description: "Record and reuse confirmed lessons"
-  default_prompt: "Use $cpp-lessons on this task and follow the project conventions."

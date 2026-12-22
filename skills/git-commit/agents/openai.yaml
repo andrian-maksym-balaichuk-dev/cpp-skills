@@ -1,4 +1,0 @@
-interface:
-  display_name: "Git Commit"
-  short_description: "Stage and commit cleanly"
-  default_prompt: "Use $git-commit on this task and follow the project conventions."

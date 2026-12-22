@@ -1,4 +1,0 @@
-interface:
-  display_name: "C++ Design"
-  short_description: "Design APIs and module boundaries"
-  default_prompt: "Use $cpp-design on this task and follow the project conventions."

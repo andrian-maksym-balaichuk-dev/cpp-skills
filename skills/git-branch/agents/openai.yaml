@@ -1,4 +1,0 @@
-interface:
-  display_name: "Git Branch"
-  short_description: "Branch, switch, sync and open PRs"
-  default_prompt: "Use $git-branch on this task and follow the project conventions."

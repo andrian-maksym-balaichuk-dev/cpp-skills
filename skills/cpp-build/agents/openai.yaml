@@ -1,4 +1,0 @@
-interface:
-  display_name: "C++ Build"
-  short_description: "CMake, Conan and compiler errors"
-  default_prompt: "Use $cpp-build on this task and follow the project conventions."

@@ -16,8 +16,6 @@ for path in skills:
         raise ValueError("Invalid frontmatter in " + name)
     if len(head[1]) > 200 or len(text.encode()) > 4096:
         raise ValueError("Over the token budget: " + name)
-    if "$" + name not in (path / "agents/openai.yaml").read_text(encoding="utf-8"):
-        raise ValueError("Invalid prompt for " + name)
 
 manifests = ["plugin.json", ".claude-plugin/plugin.json", ".codex-plugin/plugin.json"]
 for market in (".claude-plugin", ".agents/plugins", ".github/plugin"):

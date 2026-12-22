@@ -1,4 +1,0 @@
-interface:
-  display_name: "C++ Code"
-  short_description: "Write C++ in the house style"
-  default_prompt: "Use $cpp-code on this task and follow the project conventions."

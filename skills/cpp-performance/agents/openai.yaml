@@ -1,4 +1,0 @@
-interface:
-  display_name: "C++ Performance"
-  short_description: "Benchmark and optimize hot paths"
-  default_prompt: "Use $cpp-performance on this task and follow the project conventions."
