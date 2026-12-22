@@ -115,7 +115,7 @@ A project that already has its own `cpp-code`, `git-commit` or similar in `.clau
 
 ## Make the working rules always apply
 
-A skill loads only when the agent picks it. To apply these in every session, add to your project's `AGENTS.md` (Claude Code: put `@AGENTS.md` in `CLAUDE.md`):
+A skill loads only when the agent picks it. To apply these in every session, add to your project's `CLAUDE.md` (Codex and Copilot read `AGENTS.md`):
 
 ```md
 - Do not guess APIs, flags or results: check, or say you don't know.

@@ -5,7 +5,7 @@ description: "Use before reporting a code or build change as done: run build, te
 
 # Verify
 
-Take commands from AGENTS.md, then CI, then the build files (C++: `cpp-build` lists them). Never assume a build system.
+Take commands from CLAUDE.md/AGENTS.md, then CI, then the build files (C++: `cpp-build` lists them). Never assume a build system.
 
 1. Configure and build with warnings as the project sets them.
 2. Run the tests; zero tests run is a failure.

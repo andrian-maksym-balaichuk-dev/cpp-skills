@@ -11,7 +11,7 @@ description: "Use at the start of a task: never guess, follow the repo's style, 
 - Ask when the answer changes what you build and the repo cannot tell: one question with your recommendation. Otherwise pick the default and state it.
 
 ## Follow the repo
-Precedence: the request, AGENTS.md or CONTRIBUTING, formatter and linter config, recently changed neighboring code, then language defaults (C++: `cpp-code`). Match naming, errors, logging, tests and dependency policy; reuse helpers. Mixed styles: follow the file you edit. Never reformat untouched code.
+Precedence: the request, CLAUDE.md/AGENTS.md or CONTRIBUTING, formatter and linter config, recently changed neighboring code, then language defaults (C++: `cpp-code`). Match naming, errors, logging, tests and dependency policy; reuse helpers. Mixed styles: follow the file you edit. Never reformat untouched code.
 
 ## Spend where it matters
 Trivial change: no skill, no plan. Otherwise load only the skill the work needs. Ask before subagents, repo-wide audits or long benchmarks. Do not reread what is in context.

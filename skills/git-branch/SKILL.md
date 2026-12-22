@@ -6,7 +6,7 @@ effort: low
 
 # Git Branch and PR
 
-Start with `git status`. Copy the repo's branch names, base branch and merge style (AGENTS.md, `git branch -r`, recent log). No convention: `type/short-kebab` with commit types (`fix/empty-span-crash`).
+Start with `git status`. Copy the repo's branch names, base branch and merge style (CLAUDE.md/AGENTS.md, `git branch -r`, recent log). No convention: `type/short-kebab` with commit types (`fix/empty-span-crash`).
 
 - New: `git switch main && git pull --ff-only && git switch -c feat/x`.
 - Switch: `git switch <branch>`; `git switch -` goes back.

@@ -7,7 +7,7 @@ description: "Use after a confirmed bug or user correction, to remember a repo c
 
 Lessons live in `LESSONS.md` in the repo's own lessons skill folder: `skills/lessons/` if the repo ships skills, else `.claude/skills/lessons/` or `.agents/skills/lessons/`, never the installed plugin's folder. Keep it local: add it to `.git/info/exclude` (or `.gitignore`); never commit or push it.
 
-Before related work, check AGENTS.md and that file by component and symptom. Verify a lesson against current code; newer evidence wins.
+Before related work, check CLAUDE.md/AGENTS.md and that file by component and symptom. Verify a lesson against current code; newer evidence wins.
 
 Record only confirmed, durable lessons, when file edits are in scope; otherwise propose the entry.
 

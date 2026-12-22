@@ -1,6 +1,11 @@
 # Changelog
 
-## 1.0.0 (unreleased)
+## 1.1.0
+
+- cpp-testing: Given/When/Then, `TEST_P` and 100% coverage as defaults.
+- Skills read `CLAUDE.md` or `AGENTS.md`.
+
+## 1.0.0
 
 - 21 skills: app development process, C++ engineering and git.
 - Plugin manifests for Claude Code, Codex and GitHub Copilot.

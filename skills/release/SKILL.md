@@ -8,7 +8,7 @@ description: "Use when preparing a release: version bump, changelog, tag, releas
 Every repo releases differently: learn this one before changing anything. Publish, tag or push only when asked.
 
 Detect, in order:
-1. Release docs (AGENTS.md, CONTRIBUTING, RELEASING) and CI release workflows. If a script or workflow releases, use it; do not repeat its steps by hand.
+1. Release docs (CLAUDE.md/AGENTS.md, CONTRIBUTING, RELEASING) and CI release workflows. If a script or workflow releases, use it; do not repeat its steps by hand.
 2. Past releases: `git tag --sort=-creatordate | head`, the changelog, the last release commit. Copy the tag format, branch, commit message and notes style.
 3. Where the version lives: search for the last version number; some repos derive it from the tag.
 

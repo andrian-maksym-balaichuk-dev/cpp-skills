@@ -24,7 +24,7 @@ Narrow by path and type first; list files (`-l`) or count (`-c`) before printing
 
 `-L :Name:file` misses indented functions, so use line numbers.
 
-Find the breaking commit: write `check.sh` outside the tree from this repo's own build and test commands (AGENTS.md, CI, build files).
+Find the breaking commit: write `check.sh` outside the tree from this repo's own build and test commands (CLAUDE.md/AGENTS.md, CI, build files).
 
 ```bash
 git bisect start <bad> <good>

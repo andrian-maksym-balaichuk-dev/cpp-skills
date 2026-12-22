@@ -5,7 +5,7 @@ description: "Use to build any C++ repo (CMake, Meson, Bazel, Make, Conan, vcpkg
 
 # C++ Build
 
-Detect the build first; AGENTS.md or CI wins when several files exist. Do not switch build system or package manager.
+Detect the build first; CLAUDE.md/AGENTS.md or CI wins when several files exist. Do not switch build system or package manager.
 
 | Found | Build and test |
 |---|---|
