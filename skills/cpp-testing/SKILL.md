@@ -1,6 +1,6 @@
 ---
 name: cpp-testing
-description: "Use when adding, changing or debugging C++ tests: bug fixes, edge cases, GoogleTest, CTest, coverage, sanitizers, CI failures."
+description: "Use when adding, changing or debugging C++ tests: bug fixes, edge cases, GoogleTest, CTest, coverage, sanitizers."
 ---
 
 # C++ Testing

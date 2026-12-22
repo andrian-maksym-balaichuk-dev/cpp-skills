@@ -70,7 +70,7 @@ The old and new buffers briefly coexist during growth. Clearing the vector keeps
 | [git-commit](skills/git-commit/SKILL.md) | What goes in this commit? |
 | [git-search](skills/git-search/SKILL.md) | Where is it used, and which commit changed it? |
 
-Skills stay small: only the description is listed until a skill is used. `effort` hints (low for git, lessons and verify; high for planning, concepts, bug work, architecture, design, review and analysis skills) are read by Claude Code. Codex and Copilot are expected to ignore them (not verified) and use the model and effort you pick. No model is pinned.
+Skills stay small: only the description is listed until a skill is used. `effort` hints (low for committing and branching; high for planning, concepts, bug work, architecture, design, review and analysis skills) are read by Claude Code. Codex and Copilot are expected to ignore them (not verified) and use the model and effort you pick. No model is pinned.
 
 [cpp-code/assets](skills/cpp-code/assets/) holds the `.clang-format`, `.clang-tidy` and `.editorconfig` the style refers to.
 

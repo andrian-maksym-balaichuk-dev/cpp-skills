@@ -7,7 +7,7 @@ description: "Use when C++ must build or behave the same on Linux, macOS, Window
 
 List supported OS, architecture, compiler and standard library versions; test each or say it was not.
 
-- Feature-test macros (`__cpp_lib_*`), not compiler versions. Include what you use.
+- Feature-test macros (`__cpp_lib_*`), not compiler versions; include `<version>` or the feature's header, or the macro is silently undefined. Include what you use.
 - `long`, `char` signedness, `wchar_t`, alignment and padding differ. Use fixed-width types in formats; handle endianness.
 - `std::filesystem` for paths; watch case sensitivity, separators, Unicode and line endings.
 - Keep platform code in separate files behind one interface, not `#ifdef` through logic.

@@ -1,7 +1,6 @@
 ---
 name: git-search
 description: "Use to find code, usages or history: who changed a line, when a symbol appeared or vanished, which commit broke something."
-effort: low
 ---
 
 # Git Search
@@ -12,7 +11,7 @@ Narrow by path and type first; read only matching ranges.
 |---|---|
 | Text in tree | `rg -n 'Name'` (or `git grep -n 'Name'`) |
 | Whole word, files only | `rg -lw 'Name'` |
-| Files by name | `rg --files -g '*Turns*'` |
+| Files by name | `rg --files -g '*Turns*'` (or `git ls-files '*Turns*'`) |
 | In another revision | `git grep -n 'Name' <rev> -- src` |
 | Commits adding or removing a string | `git log -S'Name' --oneline` |
 | Commits whose diff matches regex | `git log -G'regex' --oneline` |

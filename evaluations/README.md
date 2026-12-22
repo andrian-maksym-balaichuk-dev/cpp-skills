@@ -15,7 +15,7 @@ One run per side on 2026-12-22, subagents of one Claude Code session, scored by 
 | benchmark | 1 | 1 | 2 |
 | review | 3 | 3 | 3 |
 
-No improvement is shown: the one-point difference is a judgement call from a single run, and most cases are too easy to separate the two. With the skill, the benchmark run used a stricter method (alternating fresh processes, more inputs), which these criteria do not score. Both benchmark runs omitted the spread. The debugging score used the earlier C++-only skill text. The design score used the earlier `cpp-design` text, since split into `cpp-architecture` and `cpp-design`.
+No improvement is shown: the one-point difference is a judgement call from a single run, and most cases are too easy to separate the two. With the skill, the benchmark run used a stricter method (alternating fresh processes, more inputs), which these criteria do not score. Both benchmark runs omitted the spread.
 
 | Case | Skill | Input |
 |---|---|---|
@@ -25,3 +25,5 @@ No improvement is shown: the one-point difference is a judgement call from a sin
 | [memory](memory.md) | cpp-memory | [Memory.cpp](../examples/Memory.cpp) |
 | [benchmark](benchmark.md) | cpp-benchmark | [Values.cpp](inputs/Values.cpp) |
 | [review](review.md) | cpp-review | [Geometry.cpp](inputs/Geometry.cpp) |
+
+Scores apply to the skill text at the time of that run; several skills have changed since.

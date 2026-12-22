@@ -1,6 +1,6 @@
 ---
 name: cpp-code
-description: "Use when writing C++: match the repo's style; house defaults for new code. Naming, files, ownership, enums, errors, modern C++."
+description: "Use when writing C++: match the repo's style, house defaults only where it has none. Naming, files, ownership, enums, errors, modern C++."
 ---
 
 # C++ Code
@@ -39,7 +39,7 @@ The repo's style wins (`repo-style`): AGENTS.md, `.clang-format`, `.clang-tidy`,
 - Rule of zero; otherwise all five. A stored view needs a stated lifetime and invalidating operation.
 
 ## Enums and errors
-- `enum class`, with `Unknown` or `None` when no answer is valid. List every enumerator; `default:` asserts and returns the safe value. Mark `[[fallthrough]]`.
+- `enum class`, with `Unknown` or `None` when no answer is valid. List every enumerator (`-Wswitch-enum` flags a missing one despite `default:`); `default:` asserts and returns the safe value. Mark `[[fallthrough]]`.
 - Expected failure is a value (`optional`, `expected`); unexpected failure throws. Destructors never throw. `assert` is for programmer errors, never input validation.
 - Validate external input before narrowing or indexing.
 

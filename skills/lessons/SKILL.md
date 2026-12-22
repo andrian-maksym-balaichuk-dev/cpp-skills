@@ -1,7 +1,6 @@
 ---
 name: lessons
 description: "Use after a confirmed bug, benchmark surprise or user correction, or when asked to remember a repository convention."
-effort: low
 ---
 
 # Lessons

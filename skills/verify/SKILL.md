@@ -1,7 +1,6 @@
 ---
 name: verify
 description: "Use before reporting a code or build change as done: run build, tests, sanitizers, lint and format checks."
-effort: low
 ---
 
 # Verify
