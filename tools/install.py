@@ -14,7 +14,7 @@ for name in sorted(set(args.names or available)):
     if name not in available:
         parser.error(f"Unknown skill {name}")
     folder = available[name].parent
-    for origin in sorted(path for path in folder.rglob("*") if path.is_file()):
+    for origin in sorted(path for path in folder.rglob("*") if path.is_file() and path.name != "LESSONS.md"):
         relative = origin.relative_to(folder)
         file = args.destination / name / relative
         parts = [file, *file.parents][: len(relative.parts) + 1]

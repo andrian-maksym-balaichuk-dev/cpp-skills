@@ -7,7 +7,7 @@ Plugin of developer skills (strongest in C++) for Claude Code, Codex and GitHub 
 - `skills/<name>/SKILL.md`: one skill each; `assets/` only for files a user copies.
 - `plugin.json`, `.claude-plugin/`, `.codex-plugin/`, `.agents/`, `.github/plugin/`: manifests; same name and version.
 - `tools/`: `check.py`, `install.py`, `check_commit.py` and tests.
-- `evaluations/`: with and without comparison cases. `docs/`: style example and lessons.
+- `evaluations/`: with and without comparison cases. `skills/lessons/LESSONS.md`: local lessons, git-ignored.
 
 ## Commands
 

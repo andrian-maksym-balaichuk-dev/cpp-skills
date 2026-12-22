@@ -5,9 +5,11 @@ description: "Use after a confirmed bug, benchmark surprise or user correction, 
 
 # Lessons
 
-Before related work, check AGENTS.md and `docs/lessons.md` (or the existing log) by component and symptom. Verify a lesson against current code; newer evidence wins.
+Lessons live in `LESSONS.md` in the repo's own lessons skill folder: `skills/lessons/` if the repo ships skills, else `.claude/skills/lessons/` or `.agents/skills/lessons/`, never the installed plugin's folder. Keep it local: add it to `.git/info/exclude` (or `.gitignore`); never commit or push it.
 
-Record only confirmed, durable lessons, in the target repository, when documentation edits are in scope; otherwise propose the entry.
+Before related work, check AGENTS.md and that file by component and symptom. Verify a lesson against current code; newer evidence wins.
+
+Record only confirmed, durable lessons, when file edits are in scope; otherwise propose the entry.
 
 - Title and scope: component, versions, conditions.
 - Symptom: concrete failure or measurement.

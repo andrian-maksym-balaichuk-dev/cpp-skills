@@ -2,7 +2,7 @@
 
 **Developer skills that follow your repository's style, from app idea to release, with production-grade C++ engineering at the core.** One plugin for Claude Code, Codex and GitHub Copilot.
 
-[C++ style guide](docs/style.md) · [Contributing](AGENTS.md) · [Try the memory example](#where-did-the-memory-go) · [Install](#install) · [Lessons learned](docs/lessons.md)
+[C++ style](skills/cpp-code/SKILL.md) · [Contributing](AGENTS.md) · [Try the memory example](#where-did-the-memory-go) · [Install](#install)
 
 ## Where did the memory go?
 
