@@ -1,10 +1,10 @@
 ---
-name: cpp-lessons
+name: lessons
 description: "Use after a confirmed bug, benchmark surprise or user correction, or when asked to remember a repository convention."
 effort: low
 ---
 
-# C++ Lessons
+# Lessons
 
 Before related work, check AGENTS.md and `docs/lessons.md` (or the existing log) by component and symptom. Verify a lesson against current code; newer evidence wins.
 
