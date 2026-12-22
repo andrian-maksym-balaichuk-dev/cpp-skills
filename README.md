@@ -29,6 +29,7 @@ The old and new buffers briefly coexist during growth. Clearing the vector keeps
 
 | Skill | Question it answers |
 |---|---|
+| [budget](skills/budget/SKILL.md) | How much should the agent spend: `low`, `medium`, `normal` or `full`? |
 | [app-concept](skills/app-concept/SKILL.md) | What is worth building first? |
 | [task-plan](skills/task-plan/SKILL.md) | What exactly changes, and how is done checked? |
 | [repo-style](skills/repo-style/SKILL.md) | How does this repository do it? |
