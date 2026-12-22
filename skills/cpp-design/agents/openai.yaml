@@ -1,0 +1,4 @@
+interface:
+  display_name: "C++ Design"
+  short_description: "Design small C++ APIs and module boundaries"
+  default_prompt: "Use $cpp-design on this change. Follow the project conventions and return concrete evidence."
