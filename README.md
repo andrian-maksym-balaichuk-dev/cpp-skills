@@ -1,8 +1,8 @@
 ![cpp-skills — C++ engineering workflows](cover.svg)
 
-**Seven reusable workflows for C++ engineering with coding agents.** From designing a public interface to checking what still owns memory after the work is done.
+**C++ and git skills for coding agents, as one plugin for Claude Code, Codex and GitHub Copilot.** House style and style checks, design, review, memory, performance, testing, build and history search.
 
-[C++ style guide](docs/style.md) · [Try the memory example](#where-did-the-memory-go) · [Install](#use-in-a-project) · [Lessons learned](docs/lessons.md)
+[C++ style guide](docs/style.md) · [Try the memory example](#where-did-the-memory-go) · [Install](#install) · [Lessons learned](docs/lessons.md)
 
 ## Where did the memory go?
 
@@ -23,34 +23,57 @@ One Linux run with GCC 14.2 and libstdc++ produced these numbers.
 
 The old and new buffers briefly coexist during growth. Clearing the vector keeps capacity available. These counts cover the vector's requested storage only. Process RSS, allocator overhead and growth factors can differ.
 
-## Pick a workflow
+## Skills
 
 | Skill | Question it answers |
 |---|---|
-| [cpp-code](skills/cpp-code/SKILL.md) | How should this change fit the surrounding C++? |
+| [cpp-code](skills/cpp-code/SKILL.md) | How should this change fit the house style and surrounding C++? |
 | [cpp-design](skills/cpp-design/SKILL.md) | Who owns the resource and what can callers rely on? |
+| [cpp-review](skills/cpp-review/SKILL.md) | What input or interleaving breaks this change? |
+| [cpp-testing](skills/cpp-testing/SKILL.md) | Which small test catches the original failure? |
+| [cpp-build](skills/cpp-build/SKILL.md) | Why does it not configure, compile or link? |
 | [cpp-memory](skills/cpp-memory/SKILL.md) | Is this a leak, retained capacity or a temporary peak? |
 | [cpp-performance](skills/cpp-performance/SKILL.md) | Is the speedup repeatable with equivalent output? |
-| [cpp-testing](skills/cpp-testing/SKILL.md) | Which small test catches the original failure? |
-| [cpp-review](skills/cpp-review/SKILL.md) | What input or interleaving breaks this change? |
 | [cpp-lessons](skills/cpp-lessons/SKILL.md) | What evidence should the next contributor have? |
+| [code-comments](skills/code-comments/SKILL.md) | Does this comment say something the code cannot? |
+| [verify](skills/verify/SKILL.md) | Did build, tests, sanitizers and format actually pass? |
+| [git-branch](skills/git-branch/SKILL.md) | How do I branch, switch, stash, sync or open a PR safely? |
+| [git-commit](skills/git-commit/SKILL.md) | What goes in this commit and how is it described? |
+| [git-search](skills/git-search/SKILL.md) | Where is it used, and which commit changed it? |
 
-## Use in a project
+Skills stay small: only the description is listed until a skill is used. `effort` hints (low for git and checks, high for design, review, memory and performance) are read by Claude Code. Codex and Copilot are expected to ignore them (not verified) and use the model and effort you pick. No model is pinned.
 
-Run one of these commands from this collection. Replace `../your-project` with the project root. Choose one location per project to avoid duplicate discovery.
+[cpp-code/assets](skills/cpp-code/assets/) holds the `.clang-format`, `.clang-tidy` and `.editorconfig` the style refers to.
+
+## Install
+
+The plugin commands below follow each tool's documented layout but have **not yet been run** against the tools. Manifests are checked statically by `tools/check.py`.
 
 ```sh
 # Claude Code
-python3 tools/install.py ../your-project/.claude/skills
+/plugin marketplace add andrian-maksym-balaichuk-dev/cpp-skills
+/plugin install cpp-skills@cpp-skills
 
 # Codex
-python3 tools/install.py ../your-project/.agents/skills
+codex plugin marketplace add andrian-maksym-balaichuk-dev/cpp-skills
+codex plugin add cpp-skills@cpp-skills
 
-# GitHub Copilot
-python3 tools/install.py ../your-project/.github/skills
+# GitHub Copilot CLI
+copilot plugin marketplace add andrian-maksym-balaichuk-dev/cpp-skills
+copilot plugin install cpp-skills@cpp-skills
 ```
 
-Append skill names to install a subset, for example `cpp-memory cpp-lessons`. Add `--dry-run` to preview. The installer copies only SKILL.md files, skips identical copies and stops on conflicting edits. It uses no credentials or network calls.
+### Copy into one project instead
+
+Run from this repository. Use `.claude/skills` (Claude Code), `.agents/skills` (Codex) or `.github/skills` (Copilot).
+
+```sh
+python3 tools/install.py ../your-project/.claude/skills
+```
+
+Append names to install a subset. Add `--dry-run` to preview. The installer skips identical files and stops on conflicting edits.
+
+A project that already has its own `cpp-code`, `git-commit` or similar in `.claude/skills` will load both once the plugin is installed. Remove the local copies when you migrate it.
 
 ## Commit messages
 

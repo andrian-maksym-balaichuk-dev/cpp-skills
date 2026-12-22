@@ -57,4 +57,4 @@ This example models one inclusive numeric limit. Production eligibility depends 
 - Preserve the consumer's minimum language version. Keep implementation details private and test installed public headers.
 - Use GivenXWhenYThenZ names for behavior tests. Cover empty, boundary, invalid and repeated operations. Keep assertions effective in Release.
 - Explain surprising constraints in comments. Record a confirmed regression in [lessons](lessons.md) with a reproducible guard.
-- Keep commit subjects imperative and focused on the change. Omit automated signatures, generator credits and tool co-author trailers. Preserve real contributor credit.
+- Use `type(scope): Summary` commit subjects, imperative and focused. Omit automated signatures, generator credits and tool co-author trailers. Preserve real contributor credit.
