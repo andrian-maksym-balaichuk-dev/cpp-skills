@@ -91,6 +91,10 @@ A project that already has its own `cpp-code`, `git-commit` or similar in `.clau
 [GoogleTest](https://github.com/google/googletest) ·
 [Clang-Tidy](https://clang.llvm.org/extra/clang-tidy/) ·
 [OpenSSF hardening](https://best.openssf.org/Compiler-Hardening-Guides/Compiler-Options-Hardening-Guide-for-C-and-C++.html) ·
+[Hexagonal architecture](https://alistair.cockburn.us/hexagonal-architecture/) ·
+[YAGNI](https://martinfowler.com/bliki/Yagni.html) ·
+[The wrong abstraction](https://sandimetz.com/blog/2016/1/20/the-wrong-abstraction) ·
+[Decision records](https://martinfowler.com/bliki/ArchitectureDecisionRecord.html) ·
 [KDE ABI rules](https://community.kde.org/Policies/Binary_Compatibility_Issues_With_C%2B%2B) ·
 [Google review practices](https://google.github.io/eng-practices/review/reviewer/looking-for.html) ·
 [CMake presets](https://cmake.org/cmake/help/latest/manual/cmake-presets.7.html) ·
