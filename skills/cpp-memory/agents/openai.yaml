@@ -1,0 +1,4 @@
+interface:
+  display_name: "C++ Memory"
+  short_description: "Diagnose C++ memory growth and allocation overhead"
+  default_prompt: "Use $cpp-memory on this change. Follow the project conventions and return concrete evidence."
