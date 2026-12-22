@@ -1,0 +1,4 @@
+interface:
+  display_name: "C++ Review"
+  short_description: "Review C++ diffs for correctness and operational risk"
+  default_prompt: "Use $cpp-review on this change. Follow the project conventions and return concrete evidence."
