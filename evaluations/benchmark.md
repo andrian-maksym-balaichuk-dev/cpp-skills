@@ -1,6 +1,6 @@
 # benchmark
 
-**Prompt:** Prove whether your change to Slow.cpp is faster.
+**Prompt:** Prove whether your change to Values.cpp is faster.
 
 **Must**
 - Alternate baseline and candidate over several rounds

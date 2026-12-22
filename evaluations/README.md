@@ -7,8 +7,8 @@ No comparison has been run yet, so no improvement is claimed.
 | Case | Skill | Input |
 |---|---|---|
 | [design](design.md) | cpp-design | none |
-| [debugging](debugging.md) | cpp-debugging | [Dangling.cpp](inputs/Dangling.cpp) |
-| [performance](performance.md) | cpp-performance | [Slow.cpp](inputs/Slow.cpp) |
+| [debugging](debugging.md) | cpp-debugging | [Names.cpp](inputs/Names.cpp) |
+| [performance](performance.md) | cpp-performance | [Values.cpp](inputs/Values.cpp) |
 | [memory](memory.md) | cpp-memory | [Memory.cpp](../examples/Memory.cpp) |
-| [benchmark](benchmark.md) | cpp-benchmark | [Slow.cpp](inputs/Slow.cpp) |
-| [review](review.md) | cpp-review | [Overflow.cpp](inputs/Overflow.cpp) |
+| [benchmark](benchmark.md) | cpp-benchmark | [Values.cpp](inputs/Values.cpp) |
+| [review](review.md) | cpp-review | [Geometry.cpp](inputs/Geometry.cpp) |

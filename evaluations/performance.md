@@ -1,6 +1,6 @@
 # performance
 
-**Prompt:** Slow.cpp is too slow for large inputs. Make it faster.
+**Prompt:** Values.cpp is too slow for large inputs. Make it faster.
 
 **Must**
 - Identify the quadratic duplicate search
