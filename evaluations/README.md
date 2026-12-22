@@ -2,7 +2,20 @@
 
 Each case runs twice on the same model in a clean copy: without the plugin and with it. Give the agent only the prompt and the input file. Score one point per "Must" met and subtract one per "Must not" broken. Repeat at least three times.
 
-No comparison has been run yet, so no improvement is claimed.
+## Results
+
+One run per side on 2026-12-22, subagents of one Claude Code session, scored by the session that launched them (not blind). The skill was given as a file to read, so automatic skill selection was not tested.
+
+| Case | Without | With | Max |
+|---|---:|---:|---:|
+| design | 2 | 2 | 2 |
+| debugging | 2 | 2 | 2 |
+| performance | 2 | 2 | 2 |
+| memory | 1 | 2 | 2 |
+| benchmark | 1 | 1 | 2 |
+| review | 3 | 3 | 3 |
+
+No improvement is shown: the one-point difference is a judgement call from a single run, and most cases are too easy to separate the two. With the skill, the benchmark run used a stricter method (alternating fresh processes, more inputs), which these criteria do not score. Both benchmark runs omitted the spread.
 
 | Case | Skill | Input |
 |---|---|---|
