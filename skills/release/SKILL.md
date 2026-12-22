@@ -5,14 +5,20 @@ description: "Use when preparing a release: version bump, changelog, tag, releas
 
 # Release
 
-Follow the repo's release document or workflow; publish, tag or push only when asked.
+Every repo releases differently: learn this one before changing anything. Publish, tag or push only when asked.
 
-1. Clean tree on the release branch, CI green.
-2. Changes since the last tag: `git describe --tags --abbrev=0`, `git log <tag>..HEAD --oneline`.
-3. Version by the project's policy (SemVer: break major, feature minor, fix patch; `0.x` may break in minor). C++ ABI changes: `cpp-api`.
-4. Update every place holding the version (build file, package recipe, manifests); search for the old number.
-5. Changelog for users: what changed, what breaks, how to migrate. Not a commit dump.
-6. Build and test the packaged artifact from a clean consumer.
-7. Annotated tag `git tag -a vX.Y.Z -m vX.Y.Z`; draft with `gh release create vX.Y.Z --draft --notes-file notes.md`.
+Detect, in order:
+1. Release docs (AGENTS.md, CONTRIBUTING, RELEASING) and CI release workflows. If a script or workflow releases, use it; do not repeat its steps by hand.
+2. Past releases: `git tag --sort=-creatordate | head`, the changelog, the last release commit. Copy the tag format, branch, commit message and notes style.
+3. Where the version lives: search for the last version number; some repos derive it from the tag.
+
+Nothing to copy: propose a process and ask.
+
+Then:
+- Clean tree on the release branch, CI green.
+- Review `git log <last-tag>..HEAD` (no tag: full history).
+- Version by the project's scheme (SemVer, CalVer or other). C++ ABI changes: `cpp-api`.
+- Changelog for users: what changed, what breaks, how to migrate.
+- Build and test the artifact the repo ships, from a clean consumer.
 
 A published version is never moved or reused; fix forward.

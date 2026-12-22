@@ -6,7 +6,7 @@ effort: low
 
 # Git Branch
 
-Start with `git status`. Names: `type/short-kebab` with commit types (`feat/road-importer`, `fix/empty-span-crash`).
+Start with `git status`. Copy the repo's branch names, base branch and merge style (AGENTS.md, `git branch -r`, recent log). No convention: `type/short-kebab` with commit types (`fix/empty-span-crash`).
 
 - New: `git switch main && git pull --ff-only && git switch -c feat/x`.
 - Switch: `git switch <branch>`; `git switch -` goes back.
@@ -16,8 +16,8 @@ Start with `git status`. Names: `type/short-kebab` with commit types (`feat/road
 - Conflicts: resolve, test, `--continue`; `--abort` to back out.
 - Delete after merge: `git branch -d`.
 
-Replace `main` with the repo's default branch.
+`main` stands for the base branch: `git symbolic-ref --short refs/remotes/origin/HEAD` shows the default.
 
-PR only when asked: `git push -u origin HEAD`, `gh pr create`. Title like a commit subject; body: what, why, how tested.
+PR only when asked: `git push -u origin HEAD`, then the host's tool (`gh pr create`, `glab mr create`). Use the repo's PR template. Title like a commit subject; body: what, why, how tested.
 
 Ask before discarding anything: `switch -f`, `restore`, `reset --hard`, `clean -fd`, `branch -D`, `stash drop`, force push.
