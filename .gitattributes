@@ -1,0 +1,2 @@
+# sh and frontmatter checks break on CRLF
+* text=auto eol=lf

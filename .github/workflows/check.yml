@@ -4,8 +4,14 @@ permissions:
   contents: read
 jobs:
   check:
-    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
     steps:
       - uses: actions/checkout@v4
-      - run: python3 tools/check.py
-      - run: python3 tools/test_tools.py
+      - run: sh tools/check.sh
+      - run: sh tools/test.sh

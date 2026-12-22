@@ -1,12 +1,14 @@
 ---
 name: task-plan
-description: "Use before a large or unclear task: turn a request into scope, assumptions, steps and a check for done."
+description: "Use before a large or unclear task or a new app or feature idea: scope, smallest useful version, steps and a check for done."
 effort: high
 ---
 
 # Task Plan
 
 Skip for a change you can describe in one sentence.
+
+New app or feature: first name who has the problem, one core flow, the smallest version that proves it, what data is stored and the riskiest assumption. Do not invent market facts.
 
 1. Read the code, tests and project rules before asking anything.
 2. Restate the goal and who it is for. Name what is out of scope.

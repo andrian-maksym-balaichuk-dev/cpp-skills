@@ -52,4 +52,4 @@ ranges over raw search loops, `std::format`, `span`, `expected`, concepts over S
 
 Format with the repo's formatter, not by hand.
 
-Unknown bug: `debugging` first. Speed work: `cpp-benchmark` baseline first. Types and splitting: `cpp-design`. Comments: `code-comments`. Before done: `verify`.
+Unknown bug: `debugging` first. Speed work: `cpp-performance` baseline first. Types and splitting: `cpp-design`. Comments: `code-comments`. Before done: `verify`.

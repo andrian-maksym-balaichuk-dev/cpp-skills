@@ -23,7 +23,7 @@ No improvement is shown: the one-point difference is a judgement call from a sin
 | [debugging](debugging.md) | debugging | [Names.cpp](inputs/Names.cpp) |
 | [performance](performance.md) | cpp-performance | [Values.cpp](inputs/Values.cpp) |
 | [memory](memory.md) | cpp-memory | [Memory.cpp](../examples/Memory.cpp) |
-| [benchmark](benchmark.md) | cpp-benchmark | [Values.cpp](inputs/Values.cpp) |
+| [benchmark](benchmark.md) | cpp-performance | [Values.cpp](inputs/Values.cpp) |
 | [review](review.md) | cpp-review | [Geometry.cpp](inputs/Geometry.cpp) |
 
 Scores apply to the skill text at the time of that run; several skills have changed since.

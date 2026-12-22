@@ -1,6 +1,6 @@
 ![cpp-skills — C++ engineering workflows](cover.svg)
 
-**Developer skills that follow your repository's style, from app idea to release, with production-grade C++ engineering at the core.** One plugin for Claude Code, Codex and GitHub Copilot.
+**Developer skills that follow your repository's style, from plan to release, with production-grade C++ engineering at the core.** One plugin for Claude Code, Codex and GitHub Copilot.
 
 [C++ style](skills/cpp-code/SKILL.md) · [Contributing](AGENTS.md) · [Try the memory example](#where-did-the-memory-go) · [Install](#install)
 
@@ -8,10 +8,10 @@
 
 A vector is empty. Why does it still own half a megabyte?
 
-[Memory.cpp](examples/Memory.cpp) tracks requests to one C++ memory resource while a vector grows to 100,000 integers. Run it with Python 3 and a C++20 compiler on Linux or macOS.
+[Memory.cpp](examples/Memory.cpp) tracks requests to one C++ memory resource while a vector grows to 100,000 integers. Run it with a C++20 compiler on Linux, macOS or Windows.
 
 ```sh
-python3 tools/check.py
+sh tools/check.sh
 ```
 
 One Linux run with GCC 14.2 and libstdc++ produced these numbers.
@@ -33,10 +33,8 @@ The old and new buffers briefly coexist during growth. Clearing the vector keeps
 | [handoff](skills/handoff/SKILL.md) | Can a fresh session continue from here? |
 | [review-feedback](skills/review-feedback/SKILL.md) | Is each review comment right, and what is the reply? |
 | [budget](skills/budget/SKILL.md) | How much should the agent spend: `low`, `medium`, `normal` or `full`? |
-| [app-concept](skills/app-concept/SKILL.md) | What is worth building first? |
 | [task-plan](skills/task-plan/SKILL.md) | What exactly changes, and how is done checked? |
 | [repo-style](skills/repo-style/SKILL.md) | How does this repository do it? |
-| [explain-code](skills/explain-code/SKILL.md) | How does this work? |
 | [bug-hunt](skills/bug-hunt/SKILL.md) | What will break that nobody has noticed? |
 | [debugging](skills/debugging/SKILL.md) | What is the actual cause? |
 | [refactoring](skills/refactoring/SKILL.md) | Does it still behave the same? |
@@ -44,7 +42,6 @@ The old and new buffers briefly coexist during growth. Clearing the vector keeps
 | [verify](skills/verify/SKILL.md) | Did build, tests and checks actually pass? |
 | [ci-fix](skills/ci-fix/SKILL.md) | Why does it fail only in CI? |
 | [release](skills/release/SKILL.md) | What changed, which version, and is the package usable? |
-| [write-docs](skills/write-docs/SKILL.md) | Can the reader do the task from this page? |
 | [lessons](skills/lessons/SKILL.md) | What should the next contributor know? |
 
 ### C++
@@ -60,11 +57,8 @@ The old and new buffers briefly coexist during growth. Clearing the vector keeps
 | [cpp-build](skills/cpp-build/SKILL.md) | Why does it not configure, compile or link? |
 | [cpp-memory](skills/cpp-memory/SKILL.md) | Leak, retained capacity or temporary peak? |
 | [cpp-performance](skills/cpp-performance/SKILL.md) | Where does the time go? |
-| [cpp-benchmark](skills/cpp-benchmark/SKILL.md) | Is the difference real or noise? |
 | [cpp-concurrency](skills/cpp-concurrency/SKILL.md) | Who shares this state and how does it shut down? |
 | [cpp-security](skills/cpp-security/SKILL.md) | What can hostile input do? |
-| [cpp-algorithms](skills/cpp-algorithms/SKILL.md) | Which structure fits the real input size? |
-| [cpp-portability](skills/cpp-portability/SKILL.md) | Why does it differ on another platform? |
 
 ### Git
 
@@ -74,13 +68,13 @@ The old and new buffers briefly coexist during growth. Clearing the vector keeps
 | [git-commit](skills/git-commit/SKILL.md) | What goes in this commit? |
 | [git-search](skills/git-search/SKILL.md) | Where is it used, and which commit changed it? |
 
-Skills stay small: only the description is listed until a skill is used. `effort` hints (low for committing and branching; high for planning, concepts, bug work, architecture, design, review and analysis skills) are read by Claude Code. Codex and Copilot are expected to ignore them (not verified) and use the model and effort you pick. No model is pinned.
+Skills stay small: only the description is listed until a skill is used. `effort` hints (low for committing and branching; high for planning, bug work, architecture, design, review and analysis skills) are read by Claude Code. Codex and Copilot are expected to ignore them (not verified) and use the model and effort you pick. No model is pinned.
 
 [cpp-code/assets](skills/cpp-code/assets/) holds the `.clang-format`, `.clang-tidy` and `.editorconfig` the style refers to.
 
 ## Install
 
-The plugin commands below follow each tool's documented layout but have **not yet been run** against the tools. Manifests are checked statically by `tools/check.py`.
+The plugin commands below follow each tool's documented layout but have **not yet been run** against the tools. Manifests are checked statically by `tools/check.sh`.
 
 ```sh
 # Claude Code
@@ -98,10 +92,10 @@ copilot plugin install cpp-skills@cpp-skills
 
 ### Copy into one project instead
 
-Run from this repository. Use `.claude/skills` (Claude Code), `.agents/skills` (Codex) or `.github/skills` (Copilot).
+The tools are POSIX shell. On Windows run them in Git Bash, which comes with Git for Windows. Run from this repository. Use `.claude/skills` (Claude Code), `.agents/skills` (Codex) or `.github/skills` (Copilot).
 
 ```sh
-python3 tools/install.py ../your-project/.claude/skills
+sh tools/install.sh ../your-project/.claude/skills
 ```
 
 Append names to install a subset. Add `--dry-run` to preview. The installer skips identical files and stops on conflicting edits.
@@ -141,8 +135,8 @@ A skill loads only when the agent picks it. To apply these in every session, add
 Use an imperative subject and a short explanation when useful. Preserve human attribution. Omit automated signatures and generated credits. Run this optional check on a proposed message or the most recent commit.
 
 ```sh
-python3 tools/check_commit.py path/to/message.txt
-git log -1 --format=%B | python3 tools/check_commit.py
+sh tools/check_commit.sh path/to/message.txt
+git log -1 --format=%B | sh tools/check_commit.sh
 ```
 
 The check reports violations without editing messages or changing Git configuration.
