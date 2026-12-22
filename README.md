@@ -89,7 +89,11 @@ A project that already has its own `cpp-code`, `git-commit` or similar in `.clau
 [Google Benchmark](https://github.com/google/benchmark) ·
 [GoogleTest](https://github.com/google/googletest) ·
 [Clang-Tidy](https://clang.llvm.org/extra/clang-tidy/) ·
-[Abseil](https://abseil.io/)
+[OpenSSF hardening](https://best.openssf.org/Compiler-Hardening-Guides/Compiler-Options-Hardening-Guide-for-C-and-C++.html) ·
+[KDE ABI rules](https://community.kde.org/Policies/Binary_Compatibility_Issues_With_C%2B%2B) ·
+[Google review practices](https://google.github.io/eng-practices/review/reviewer/looking-for.html) ·
+[CMake presets](https://cmake.org/cmake/help/latest/manual/cmake-presets.7.html) ·
+[git bisect](https://git-scm.com/docs/git-bisect)
 
 [Evaluation cases](evaluations/) compare an agent with and without the skills.
 
