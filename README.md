@@ -29,29 +29,22 @@ The old and new buffers briefly coexist during growth. Clearing the vector keeps
 
 | Skill | Question it answers |
 |---|---|
-| [ground-rules](skills/ground-rules/SKILL.md) | Is this verified, and is this skill or work needed? |
-| [handoff](skills/handoff/SKILL.md) | Can a fresh session continue from here? |
-| [review-feedback](skills/review-feedback/SKILL.md) | Is each review comment right, and what is the reply? |
-| [budget](skills/budget/SKILL.md) | How much should the agent spend: `low`, `medium`, `normal` or `full`? |
+| [budget](skills/budget/SKILL.md) | Is this verified, in the repo's style, and worth the tokens? Levels `low` to `full`. |
 | [task-plan](skills/task-plan/SKILL.md) | What exactly changes, and how is done checked? |
-| [repo-style](skills/repo-style/SKILL.md) | How does this repository do it? |
-| [bug-hunt](skills/bug-hunt/SKILL.md) | What will break that nobody has noticed? |
-| [debugging](skills/debugging/SKILL.md) | What is the actual cause? |
+| [debugging](skills/debugging/SKILL.md) | What is the cause, here or in CI, and what else will break? |
 | [refactoring](skills/refactoring/SKILL.md) | Does it still behave the same? |
 | [code-comments](skills/code-comments/SKILL.md) | Does this comment say something the code cannot? |
 | [verify](skills/verify/SKILL.md) | Did build, tests and checks actually pass? |
-| [ci-fix](skills/ci-fix/SKILL.md) | Why does it fail only in CI? |
 | [release](skills/release/SKILL.md) | What changed, which version, and is the package usable? |
-| [lessons](skills/lessons/SKILL.md) | What should the next contributor know? |
+| [lessons](skills/lessons/SKILL.md) | What should the next session or contributor know? |
 
 ### C++
 
 | Skill | Question it answers |
 |---|---|
 | [cpp-code](skills/cpp-code/SKILL.md) | How should new C++ fit this repository? |
-| [cpp-architecture](skills/cpp-architecture/SKILL.md) | Where does this belong and which way do dependencies point? |
+| [cpp-architecture](skills/cpp-architecture/SKILL.md) | Where does this belong, and which consumer does it break? |
 | [cpp-design](skills/cpp-design/SKILL.md) | Does this need a new type, and how should it split? |
-| [cpp-api](skills/cpp-api/SKILL.md) | Which consumer does this change break? |
 | [cpp-review](skills/cpp-review/SKILL.md) | What input or interleaving breaks this change? |
 | [cpp-testing](skills/cpp-testing/SKILL.md) | Which small test catches the failure? |
 | [cpp-build](skills/cpp-build/SKILL.md) | Why does it not configure, compile or link? |
@@ -64,11 +57,11 @@ The old and new buffers briefly coexist during growth. Clearing the vector keeps
 
 | Skill | Question it answers |
 |---|---|
-| [git-branch](skills/git-branch/SKILL.md) | How do I branch, switch, sync or open a PR safely? |
+| [git-branch](skills/git-branch/SKILL.md) | How do I branch, switch, sync, open a PR and answer review? |
 | [git-commit](skills/git-commit/SKILL.md) | What goes in this commit? |
 | [git-search](skills/git-search/SKILL.md) | Where is it used, and which commit changed it? |
 
-Skills stay small: only the description is listed until a skill is used. `effort` hints (low for committing and branching; high for planning, bug work, architecture, design, review and analysis skills) are read by Claude Code. Codex and Copilot are expected to ignore them (not verified) and use the model and effort you pick. No model is pinned.
+Skills stay small: only the description is listed until a skill is used. `effort` hints (low for committing and branching; high for planning, debugging, architecture, design, review and analysis) are read by Claude Code. Codex and Copilot are expected to ignore them (not verified) and use the model and effort you pick. No model is pinned.
 
 [cpp-code/assets](skills/cpp-code/assets/) holds the `.clang-format`, `.clang-tidy` and `.editorconfig` the style refers to.
 
@@ -120,7 +113,7 @@ A project that already has its own `cpp-code`, `git-commit` or similar in `.clau
 
 [Evaluation cases](evaluations/) compare an agent with and without the skills.
 
-## Make the ground rules always apply
+## Make the working rules always apply
 
 A skill loads only when the agent picks it. To apply these in every session, add to your project's `AGENTS.md` (Claude Code: put `@AGENTS.md` in `CLAUDE.md`):
 

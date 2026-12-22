@@ -5,7 +5,7 @@ description: "Use when writing C++: match the repo's style, house defaults only 
 
 # C++ Code
 
-The repo's style wins (`repo-style`): AGENTS.md, `.clang-format`, `.clang-tidy`, neighboring code. Everything below is the default for new projects or where the repo has no precedent. Keep the project's minimum standard. If it has no style files, offer the ones in `assets/`.
+The repo's style wins (`budget`): AGENTS.md, `.clang-format`, `.clang-tidy`, neighboring code. Everything below is the default for new projects or where the repo has no precedent. Keep the project's minimum standard. If it has no style files, offer the ones in `assets/`.
 
 ## Files
 - App: `src/<module>/Unit.h` and `Unit.cpp`. Library: `include/<library>/` public, `src/` private. Test: `UnitTest.cpp`. Add new sources to their target.

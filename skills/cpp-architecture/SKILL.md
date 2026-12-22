@@ -1,6 +1,6 @@
 ---
 name: cpp-architecture
-description: "Use when designing C++ modules or systems: boundaries, dependency direction, layers, new providers or plugins, where a feature belongs."
+description: "Use when designing C++ modules, providers or plugins, or changing a public header or SDK: dependencies, ABI, exports, versioning."
 effort: high
 ---
 
@@ -16,4 +16,17 @@ Start with one real caller and one failure path. State inputs, output, owners, e
 5. A module has one reason to change and a small public surface; no cycles between modules; no singletons or mutable globals, pass dependencies in.
 6. Templates for compile-time variation, virtual dispatch for runtime selection. Weigh code size and build time.
 
-Deliver a short decision, the change and a test of the key invariant. Record a decision only if it constrains later work: context, choice, alternative rejected, consequences, when to revisit. Never rewrite an accepted record; supersede it. Types inside a module: `cpp-design`. Public contracts: `cpp-api`.
+Deliver a short decision, the change and a test of the key invariant. Record a decision only if it constrains later work: context, choice, alternative rejected, consequences, when to revisit. Never rewrite an accepted record; supersede it. Types inside a module: `cpp-design`.
+
+## Public API and ABI
+List who consumes it and how: source, static or shared binary, plugin, another language.
+
+- Source: overload ambiguity, default arguments, removed includes, changed `noexcept`, new enumerators in consumer switches.
+- ABI breaks: a new parameter even with a default (add an overload), changed return type, added or reordered virtuals or data members, changed bases, inline bodies old binaries already hold, standard types across compiler or runtime boundaries. Use pImpl only if binary stability is promised.
+- Give public enums a fixed underlying type.
+- C, JNI and plugin boundaries: no exceptions or STL types cross; state who allocates and who frees; validate every argument.
+- Document ownership, lifetime, thread safety and errors of each public call.
+- Version by the project's policy. Deprecate (`[[deprecated("use X")]]`) before removing. Serialized data stays readable or gets a migration.
+- Verify: each public header compiles alone, a clean downstream consumer builds against the installed package, only intended symbols are exported.
+
+Keep the existing interface unless the task needs a break.
