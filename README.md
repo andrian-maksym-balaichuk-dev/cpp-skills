@@ -45,12 +45,16 @@ The old and new buffers briefly coexist during growth. Clearing the vector keeps
 | [cpp-benchmark](skills/cpp-benchmark/SKILL.md) | Is the difference real or noise? |
 | [cpp-lessons](skills/cpp-lessons/SKILL.md) | What evidence should the next contributor have? |
 | [code-comments](skills/code-comments/SKILL.md) | Does this comment say something the code cannot? |
+| [task-plan](skills/task-plan/SKILL.md) | What exactly is being built, and how is done checked? |
+| [ci-fix](skills/ci-fix/SKILL.md) | Why does it fail only in CI? |
+| [release](skills/release/SKILL.md) | What changed, which version, and is the package usable? |
+| [write-docs](skills/write-docs/SKILL.md) | Can the reader do the task from this page? |
 | [verify](skills/verify/SKILL.md) | Did build, tests, sanitizers and format actually pass? |
 | [git-branch](skills/git-branch/SKILL.md) | How do I branch, switch, stash, sync or open a PR safely? |
 | [git-commit](skills/git-commit/SKILL.md) | What goes in this commit and how is it described? |
 | [git-search](skills/git-search/SKILL.md) | Where is it used, and which commit changed it? |
 
-Skills stay small: only the description is listed until a skill is used. `effort` hints (low for git and checks, high for architecture, design, debugging, review, memory, performance, benchmark, concurrency, security and API) are read by Claude Code. Codex and Copilot are expected to ignore them (not verified) and use the model and effort you pick. No model is pinned.
+Skills stay small: only the description is listed until a skill is used. `effort` hints (low for git and checks, high for planning, architecture, design, debugging, review, memory, performance, benchmark, concurrency, security and API) are read by Claude Code. Codex and Copilot are expected to ignore them (not verified) and use the model and effort you pick. No model is pinned.
 
 [cpp-code/assets](skills/cpp-code/assets/) holds the `.clang-format`, `.clang-tidy` and `.editorconfig` the style refers to.
 
