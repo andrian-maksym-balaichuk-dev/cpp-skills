@@ -1,6 +1,6 @@
 # Agent notes
 
-Plugin of C++ and git skills for Claude Code, Codex and GitHub Copilot. The repository root is the plugin.
+Plugin of developer skills (strongest in C++) for Claude Code, Codex and GitHub Copilot. The repository root is the plugin.
 
 ## Layout
 

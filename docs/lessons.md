@@ -1,6 +1,6 @@
 # Lessons
 
-Confirmed in this repository, in the [cpp-lessons](../skills/cpp-lessons/SKILL.md) format.
+Confirmed in this repository, in the [lessons](../skills/lessons/SKILL.md) format.
 
 ## A cleared vector still owns storage
 

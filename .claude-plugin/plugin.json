@@ -1,7 +1,7 @@
 {
   "name": "cpp-skills",
   "version": "1.0.0",
-  "description": "C++ and git skills: design, debugging, performance, memory, review, testing, build and more.",
+  "description": "Developer skills that follow the repo's style: concept, plan, architecture, bugs, review, tests, git, release; strongest in C++.",
   "author": {
     "name": "Andrian-Maksym Balaichuk",
     "url": "https://github.com/andrian-maksym-balaichuk-dev"

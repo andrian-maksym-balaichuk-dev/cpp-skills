@@ -1,6 +1,6 @@
 ![cpp-skills — C++ engineering workflows](cover.svg)
 
-**Production-grade C++ engineering skills for performance-critical, cross-platform systems, plus git workflows, as one plugin for Claude Code, Codex and GitHub Copilot.** House style and style checks, design, review, memory, performance, testing, build and history search.
+**Developer skills that follow your repository's style, from app idea to release, with production-grade C++ engineering at the core.** One plugin for Claude Code, Codex and GitHub Copilot.
 
 [C++ style guide](docs/style.md) · [Contributing](AGENTS.md) · [Try the memory example](#where-did-the-memory-go) · [Install](#install) · [Lessons learned](docs/lessons.md)
 
@@ -25,36 +25,52 @@ The old and new buffers briefly coexist during growth. Clearing the vector keeps
 
 ## Skills
 
+### Any project
+
 | Skill | Question it answers |
 |---|---|
-| [cpp-code](skills/cpp-code/SKILL.md) | How should this change fit the house style and surrounding C++? |
-| [cpp-architecture](skills/cpp-architecture/SKILL.md) | Where does this belong and which way do dependencies point? |
-| [cpp-design](skills/cpp-design/SKILL.md) | Does this need a new type, and how should it split? |
-| [cpp-review](skills/cpp-review/SKILL.md) | What input or interleaving breaks this change? |
-| [cpp-debugging](skills/cpp-debugging/SKILL.md) | What is the actual cause? |
-| [cpp-concurrency](skills/cpp-concurrency/SKILL.md) | Who shares this state and how does it shut down? |
-| [cpp-security](skills/cpp-security/SKILL.md) | What can hostile input do? |
-| [cpp-api](skills/cpp-api/SKILL.md) | Which consumer does this change break? |
-| [cpp-refactoring](skills/cpp-refactoring/SKILL.md) | Does it still behave the same? |
-| [cpp-algorithms](skills/cpp-algorithms/SKILL.md) | Which structure fits the real input size? |
-| [cpp-portability](skills/cpp-portability/SKILL.md) | Why does it differ on another platform? |
-| [cpp-testing](skills/cpp-testing/SKILL.md) | Which small test catches the original failure? |
-| [cpp-build](skills/cpp-build/SKILL.md) | Why does it not configure, compile or link? |
-| [cpp-memory](skills/cpp-memory/SKILL.md) | Is this a leak, retained capacity or a temporary peak? |
-| [cpp-performance](skills/cpp-performance/SKILL.md) | Where does the time go? |
-| [cpp-benchmark](skills/cpp-benchmark/SKILL.md) | Is the difference real or noise? |
-| [cpp-lessons](skills/cpp-lessons/SKILL.md) | What evidence should the next contributor have? |
+| [app-concept](skills/app-concept/SKILL.md) | What is worth building first? |
+| [task-plan](skills/task-plan/SKILL.md) | What exactly changes, and how is done checked? |
+| [repo-style](skills/repo-style/SKILL.md) | How does this repository do it? |
+| [explain-code](skills/explain-code/SKILL.md) | How does this work? |
+| [bug-hunt](skills/bug-hunt/SKILL.md) | What will break that nobody has noticed? |
+| [debugging](skills/debugging/SKILL.md) | What is the actual cause? |
+| [refactoring](skills/refactoring/SKILL.md) | Does it still behave the same? |
 | [code-comments](skills/code-comments/SKILL.md) | Does this comment say something the code cannot? |
-| [task-plan](skills/task-plan/SKILL.md) | What exactly is being built, and how is done checked? |
+| [verify](skills/verify/SKILL.md) | Did build, tests and checks actually pass? |
 | [ci-fix](skills/ci-fix/SKILL.md) | Why does it fail only in CI? |
 | [release](skills/release/SKILL.md) | What changed, which version, and is the package usable? |
 | [write-docs](skills/write-docs/SKILL.md) | Can the reader do the task from this page? |
-| [verify](skills/verify/SKILL.md) | Did build, tests, sanitizers and format actually pass? |
-| [git-branch](skills/git-branch/SKILL.md) | How do I branch, switch, stash, sync or open a PR safely? |
-| [git-commit](skills/git-commit/SKILL.md) | What goes in this commit and how is it described? |
+| [lessons](skills/lessons/SKILL.md) | What should the next contributor know? |
+
+### C++
+
+| Skill | Question it answers |
+|---|---|
+| [cpp-code](skills/cpp-code/SKILL.md) | How should new C++ fit this repository? |
+| [cpp-architecture](skills/cpp-architecture/SKILL.md) | Where does this belong and which way do dependencies point? |
+| [cpp-design](skills/cpp-design/SKILL.md) | Does this need a new type, and how should it split? |
+| [cpp-api](skills/cpp-api/SKILL.md) | Which consumer does this change break? |
+| [cpp-review](skills/cpp-review/SKILL.md) | What input or interleaving breaks this change? |
+| [cpp-testing](skills/cpp-testing/SKILL.md) | Which small test catches the failure? |
+| [cpp-build](skills/cpp-build/SKILL.md) | Why does it not configure, compile or link? |
+| [cpp-memory](skills/cpp-memory/SKILL.md) | Leak, retained capacity or temporary peak? |
+| [cpp-performance](skills/cpp-performance/SKILL.md) | Where does the time go? |
+| [cpp-benchmark](skills/cpp-benchmark/SKILL.md) | Is the difference real or noise? |
+| [cpp-concurrency](skills/cpp-concurrency/SKILL.md) | Who shares this state and how does it shut down? |
+| [cpp-security](skills/cpp-security/SKILL.md) | What can hostile input do? |
+| [cpp-algorithms](skills/cpp-algorithms/SKILL.md) | Which structure fits the real input size? |
+| [cpp-portability](skills/cpp-portability/SKILL.md) | Why does it differ on another platform? |
+
+### Git
+
+| Skill | Question it answers |
+|---|---|
+| [git-branch](skills/git-branch/SKILL.md) | How do I branch, switch, sync or open a PR safely? |
+| [git-commit](skills/git-commit/SKILL.md) | What goes in this commit? |
 | [git-search](skills/git-search/SKILL.md) | Where is it used, and which commit changed it? |
 
-Skills stay small: only the description is listed until a skill is used. `effort` hints (low for git and checks, high for planning, architecture, design, debugging, review, memory, performance, benchmark, concurrency, security and API) are read by Claude Code. Codex and Copilot are expected to ignore them (not verified) and use the model and effort you pick. No model is pinned.
+Skills stay small: only the description is listed until a skill is used. `effort` hints (low for git, lessons and verify; high for planning, concepts, bug work, architecture, design, review and analysis skills) are read by Claude Code. Codex and Copilot are expected to ignore them (not verified) and use the model and effort you pick. No model is pinned.
 
 [cpp-code/assets](skills/cpp-code/assets/) holds the `.clang-format`, `.clang-tidy` and `.editorconfig` the style refers to.
 
@@ -119,7 +135,7 @@ The check reports violations without editing messages or changing Git configurat
 
 Try this prompt with the example in this repository after installing the skills.
 
-> Use $cpp-memory to investigate examples/Memory.cpp. Explain why live bytes stay high after clear(). Run both strategies and identify what the measurement misses. Use $cpp-lessons to propose a regression guard.
+> Use $cpp-memory to investigate examples/Memory.cpp. Explain why live bytes stay high after clear(). Run both strategies and identify what the measurement misses. Use $lessons to propose a regression guard.
 
 ## Conventions
 
