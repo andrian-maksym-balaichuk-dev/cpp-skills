@@ -1,0 +1,4 @@
+interface:
+  display_name: "C++ Implementation"
+  short_description: "Write or refactor idiomatic C++ in an existing codebase"
+  default_prompt: "Use $cpp-code on this change. Follow the project conventions and return concrete evidence."
