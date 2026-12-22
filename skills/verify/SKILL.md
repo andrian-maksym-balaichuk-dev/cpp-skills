@@ -1,23 +1,17 @@
 ---
 name: verify
-description: "Use before reporting a code or build change as done: run build, tests, sanitizers, tidy and format checks."
+description: "Use before reporting a code or build change as done: run build, tests, sanitizers, lint and format checks."
 effort: low
 ---
 
 # Verify
 
-Use the commands in AGENTS.md or CI if they exist. Otherwise, for CMake presets:
+Take commands from AGENTS.md, then CI, then the build files (`cpp-build` lists them). Never assume CMake or a preset name.
 
-```bash
-for p in debug asan tidy; do
-  (
-    if [ $p = asan ] && [ "$(uname)" = Darwin ]; then export CXX=/usr/bin/clang++; unset CXXFLAGS LDFLAGS; fi
-    cmake --fresh --preset $p && cmake --build --preset $p && ctest --preset $p
-  ) || echo "FAILED: $p"
-done
-git ls-files -co --exclude-standard '*.h' '*.hpp' '*.cpp' | while read -r f; do [ ! -f "$f" ] || clang-format --dry-run --Werror "$f"; done
-```
+1. Configure and build with warnings as the project sets them.
+2. Run the tests; zero tests run is a failure.
+3. Sanitizer, lint and coverage configurations the project has.
+4. Format check on changed files, only if the repo has a `.clang-format` or its own format command.
+5. Packaging change: build the package.
 
-Skip presets that do not exist and say so. Packaging change: also `conan create . --build=missing`.
-
-Report every failure and skipped step. Compiled is not tested.
+Skip what the project lacks and say so. Report every failure and skipped step. Compiled is not tested.

@@ -17,4 +17,4 @@ Follow the neighboring harness. A bug fix starts with a test that fails without 
 - Network tests are opt-in. Never silence warnings or loosen tolerance to pass.
 - Keep the project's coverage target.
 
-Run the focused test, then the suite, then ASan/UBSan and tidy presets; TSan separately. Zero tests discovered is a failure. Report commands, pass counts and skips with reasons.
+Run the focused test, then the suite, then the project's ASan/UBSan and lint configurations; TSan separately. Zero tests discovered is a failure. Report commands, pass counts and skips with reasons.

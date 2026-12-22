@@ -25,16 +25,11 @@ Narrow by path and type first; read only matching ranges.
 
 `-L :Name:file` misses indented functions, so use line numbers.
 
-Find the breaking commit with a script kept outside the tree (`/tmp/check.sh`):
-```bash
-cmake -S . -B build >/dev/null || exit 125   # 125 = skip
-cmake --build build || exit 125
-ctest --test-dir build -N -R Name | grep -q "Total Tests: 0" && exit 125
-ctest --test-dir build -R Name
-```
+Find the breaking commit: write `check.sh` outside the tree from this repo's own build and test commands (AGENTS.md, CI, build files).
+
 ```bash
 git bisect start <bad> <good>
 git bisect run sh /tmp/check.sh
 git bisect reset
 ```
-A missing test must skip, not pass or fail. Confirm the script passes on `<good>` and fails on `<bad>`. Add `--first-parent` to blame a merge. Bisect needs a clean tree or a worktree.
+The script exits 0 for good, 125 to skip (does not build, or the test does not exist yet), another code from 1 to 127 for bad. Many runners exit 0 when a filter matches nothing, so check the test exists. Confirm it passes on `<good>` and fails on `<bad>`. Add `--first-parent` to blame a merge. Bisect needs a clean tree or a worktree.
