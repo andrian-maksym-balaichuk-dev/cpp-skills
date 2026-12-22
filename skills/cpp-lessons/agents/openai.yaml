@@ -1,4 +1,0 @@
-interface:
-  display_name: "C++ Lessons Learned"
-  short_description: "Capture and reuse project-specific C++ engineering lessons"
-  default_prompt: "Use $cpp-lessons on this change. Follow the project conventions and return concrete evidence."

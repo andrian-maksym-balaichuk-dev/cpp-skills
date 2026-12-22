@@ -1,0 +1,15 @@
+{
+  "name": "cpp-skills",
+  "owner": {
+    "name": "Andrian-Maksym Balaichuk",
+    "url": "https://github.com/andrian-maksym-balaichuk-dev"
+  },
+  "plugins": [
+    {
+      "name": "cpp-skills",
+      "version": "1.0.0",
+      "description": "Developer skills that follow the repo's style: concept, plan, architecture, bugs, review, tests, git, release; strongest in C++.",
+      "source": "./"
+    }
+  ]
+}

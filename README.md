@@ -1,17 +1,17 @@
 ![cpp-skills — C++ engineering workflows](cover.svg)
 
-**Seven reusable workflows for C++ engineering with coding agents.** From designing a public interface to checking what still owns memory after the work is done.
+**Developer skills that follow your repository's style, from plan to release, with production-grade C++ engineering at the core.** One plugin for Claude Code, Codex and GitHub Copilot.
 
-[C++ style guide](docs/style.md) · [Try the memory example](#where-did-the-memory-go) · [Install](#use-in-a-project) · [Lessons learned](docs/lessons.md)
+[C++ style](skills/cpp-code/SKILL.md) · [Contributing](AGENTS.md) · [Try the memory example](#where-did-the-memory-go) · [Install](#install)
 
 ## Where did the memory go?
 
 A vector is empty. Why does it still own half a megabyte?
 
-[Memory.cpp](examples/Memory.cpp) tracks requests to one C++ memory resource while a vector grows to 100,000 integers. Run it with Python 3 and a C++20 compiler on Linux or macOS.
+[Memory.cpp](examples/Memory.cpp) tracks requests to one C++ memory resource while a vector grows to 100,000 integers. Run it with a C++20 compiler on Linux, macOS or Windows.
 
 ```sh
-python3 tools/check.py
+sh tools/check.sh
 ```
 
 One Linux run with GCC 14.2 and libstdc++ produced these numbers.
@@ -23,49 +23,120 @@ One Linux run with GCC 14.2 and libstdc++ produced these numbers.
 
 The old and new buffers briefly coexist during growth. Clearing the vector keeps capacity available. These counts cover the vector's requested storage only. Process RSS, allocator overhead and growth factors can differ.
 
-## Pick a workflow
+## Skills
+
+### Any project
 
 | Skill | Question it answers |
 |---|---|
-| [cpp-code](skills/cpp-code/SKILL.md) | How should this change fit the surrounding C++? |
-| [cpp-design](skills/cpp-design/SKILL.md) | Who owns the resource and what can callers rely on? |
-| [cpp-memory](skills/cpp-memory/SKILL.md) | Is this a leak, retained capacity or a temporary peak? |
-| [cpp-performance](skills/cpp-performance/SKILL.md) | Is the speedup repeatable with equivalent output? |
-| [cpp-testing](skills/cpp-testing/SKILL.md) | Which small test catches the original failure? |
+| [budget](skills/budget/SKILL.md) | Is this verified, in the repo's style, and worth the tokens? Levels `low` to `full`. |
+| [task-plan](skills/task-plan/SKILL.md) | What exactly changes, and how is done checked? |
+| [debugging](skills/debugging/SKILL.md) | What is the cause, here or in CI, and what else will break? |
+| [refactoring](skills/refactoring/SKILL.md) | Does it still behave the same? |
+| [code-comments](skills/code-comments/SKILL.md) | Does this comment say something the code cannot? |
+| [verify](skills/verify/SKILL.md) | Did build, tests and checks actually pass? |
+| [release](skills/release/SKILL.md) | What changed, which version, and is the package usable? |
+| [lessons](skills/lessons/SKILL.md) | What should the next session or contributor know? |
+
+### C++
+
+| Skill | Question it answers |
+|---|---|
+| [cpp-code](skills/cpp-code/SKILL.md) | How should new C++ fit this repository? |
+| [cpp-architecture](skills/cpp-architecture/SKILL.md) | Where does this belong, and which consumer does it break? |
+| [cpp-design](skills/cpp-design/SKILL.md) | Does this need a new type, and how should it split? |
 | [cpp-review](skills/cpp-review/SKILL.md) | What input or interleaving breaks this change? |
-| [cpp-lessons](skills/cpp-lessons/SKILL.md) | What evidence should the next contributor have? |
+| [cpp-testing](skills/cpp-testing/SKILL.md) | Which small test catches the failure? |
+| [cpp-build](skills/cpp-build/SKILL.md) | Why does it not configure, compile or link? |
+| [cpp-memory](skills/cpp-memory/SKILL.md) | Leak, retained capacity or temporary peak? |
+| [cpp-performance](skills/cpp-performance/SKILL.md) | Where does the time go? |
+| [cpp-concurrency](skills/cpp-concurrency/SKILL.md) | Who shares this state and how does it shut down? |
+| [cpp-security](skills/cpp-security/SKILL.md) | What can hostile input do? |
 
-## Use in a project
+### Git
 
-Run one of these commands from this collection. Replace `../your-project` with the project root. Choose one location per project to avoid duplicate discovery.
+| Skill | Question it answers |
+|---|---|
+| [git-branch](skills/git-branch/SKILL.md) | How do I branch, switch, sync, open a PR and answer review? |
+| [git-commit](skills/git-commit/SKILL.md) | What goes in this commit? |
+| [git-search](skills/git-search/SKILL.md) | Where is it used, and which commit changed it? |
+
+Skills stay small: only the description is listed until a skill is used. `effort` hints (low for committing and branching; high for planning, debugging, architecture, design, review and analysis) are read by Claude Code. Codex and Copilot are expected to ignore them (not verified) and use the model and effort you pick. No model is pinned.
+
+[cpp-code/assets](skills/cpp-code/assets/) holds the `.clang-format`, `.clang-tidy` and `.editorconfig` the style refers to.
+
+## Install
+
+The plugin commands below follow each tool's documented layout but have **not yet been run** against the tools. Manifests are checked statically by `tools/check.sh`.
 
 ```sh
 # Claude Code
-python3 tools/install.py ../your-project/.claude/skills
+/plugin marketplace add andrian-maksym-balaichuk-dev/cpp-skills
+/plugin install cpp-skills@cpp-skills
 
 # Codex
-python3 tools/install.py ../your-project/.agents/skills
+codex plugin marketplace add andrian-maksym-balaichuk-dev/cpp-skills
+codex plugin add cpp-skills@cpp-skills
 
-# GitHub Copilot
-python3 tools/install.py ../your-project/.github/skills
+# GitHub Copilot CLI
+copilot plugin marketplace add andrian-maksym-balaichuk-dev/cpp-skills
+copilot plugin install cpp-skills@cpp-skills
 ```
 
-Append skill names to install a subset, for example `cpp-memory cpp-lessons`. Add `--dry-run` to preview. The installer copies only SKILL.md files, skips identical copies and stops on conflicting edits. It uses no credentials or network calls.
+### Copy into one project instead
+
+The tools are POSIX shell. On Windows run them in Git Bash, which comes with Git for Windows. Run from this repository. Use `.claude/skills` (Claude Code), `.agents/skills` (Codex) or `.github/skills` (Copilot).
+
+```sh
+sh tools/install.sh ../your-project/.claude/skills
+```
+
+Append names to install a subset. Add `--dry-run` to preview. The installer skips identical files and stops on conflicting edits.
+
+A project that already has its own `cpp-code`, `git-commit` or similar in `.claude/skills` will load both once the plugin is installed. Remove the local copies when you migrate it.
+
+## References
+
+[C++ Core Guidelines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines) ·
+[Google Benchmark](https://github.com/google/benchmark) ·
+[GoogleTest](https://github.com/google/googletest) ·
+[Clang-Tidy](https://clang.llvm.org/extra/clang-tidy/) ·
+[OpenSSF hardening](https://best.openssf.org/Compiler-Hardening-Guides/Compiler-Options-Hardening-Guide-for-C-and-C++.html) ·
+[Hexagonal architecture](https://alistair.cockburn.us/hexagonal-architecture/) ·
+[YAGNI](https://martinfowler.com/bliki/Yagni.html) ·
+[The wrong abstraction](https://sandimetz.com/blog/2016/1/20/the-wrong-abstraction) ·
+[Decision records](https://martinfowler.com/bliki/ArchitectureDecisionRecord.html) ·
+[KDE ABI rules](https://community.kde.org/Policies/Binary_Compatibility_Issues_With_C%2B%2B) ·
+[Google review practices](https://google.github.io/eng-practices/review/reviewer/looking-for.html) ·
+[CMake presets](https://cmake.org/cmake/help/latest/manual/cmake-presets.7.html) ·
+[git bisect](https://git-scm.com/docs/git-bisect)
+
+[Evaluation cases](evaluations/) compare an agent with and without the skills.
+
+## Make the working rules always apply
+
+A skill loads only when the agent picks it. To apply these in every session, add to your project's `AGENTS.md` (Claude Code: put `@AGENTS.md` in `CLAUDE.md`):
+
+```md
+- Do not guess APIs, flags or results: check, or say you don't know.
+- Ask when the answer changes what you build. Ask before subagents or repo-wide work.
+- Load only the skill the task needs; none for trivial changes.
+```
 
 ## Commit messages
 
 Use an imperative subject and a short explanation when useful. Preserve human attribution. Omit automated signatures and generated credits. Run this optional check on a proposed message or the most recent commit.
 
 ```sh
-python3 tools/check_commit.py path/to/message.txt
-git log -1 --format=%B | python3 tools/check_commit.py
+sh tools/check_commit.sh path/to/message.txt
+git log -1 --format=%B | sh tools/check_commit.sh
 ```
 
 The check reports violations without editing messages or changing Git configuration.
 
 Try this prompt with the example in this repository after installing the skills.
 
-> Use $cpp-memory to investigate examples/Memory.cpp. Explain why live bytes stay high after clear(). Run both strategies and identify what the measurement misses. Use $cpp-lessons to propose a regression guard.
+> Use $cpp-memory to investigate examples/Memory.cpp. Explain why live bytes stay high after clear(). Run both strategies and identify what the measurement misses. Use $lessons to propose a regression guard.
 
 ## Conventions
 

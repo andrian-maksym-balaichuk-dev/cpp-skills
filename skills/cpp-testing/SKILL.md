@@ -1,17 +1,20 @@
 ---
 name: cpp-testing
-description: "Build regression tests for C++ behavior and contracts. Use for bug fixes, boundary conditions, package integration, sanitizers and CI failures."
+description: "Use when adding, changing or debugging C++ tests: bug fixes, edge cases, GoogleTest, CTest, coverage, sanitizers."
 ---
 
 # C++ Testing
 
-Reduce the issue to the smallest public call that violates a named invariant. For a bug, demonstrate failure on the old behavior and success after the fix. Never overwrite local edits to reproduce an older revision.
+Follow the neighboring harness. A bug fix starts with a test that fails without it; never discard local edits to prove that.
 
-- Follow the neighboring harness. Default to <Unit>Test.cpp, GivenXWhenYThenZ names and Given/When/Then sections. Use table tests for several values of one rule. Keep fixtures focused. Use static_assert for type properties. Runtime checks must remain active in Release.
-- Include normal, empty, boundary, malformed, repeated-use and cleanup paths as applicable. Test zero, exact threshold and one unit on either side. Use deterministic seeds and report failing inputs. For concurrency coordinate with barriers or latches instead of sleeps.
-- Exercise interchangeable components with a shared contract. For installed libraries build a clean consumer with find_package. Compile public headers independently. For header-only code link two translation units to expose ODR failures.
-- Inspect CMakePresets.json before running workflows. List available presets. Run the focused case, target suite, then project-supported debug, ASan/UBSan and tidy checks. Run TSan separately when supported. Distinguish configuring, compiling and actually running tests. Treat zero discovered tests as a gap.
-- Keep network cases opt-in. Avoid disabling warnings or relaxing tolerances to hide failures. Record the observed numeric error before choosing a tolerance.
+- Where the repo has no convention: `<Unit>Test.cpp`, names `GivenXWhenYThenZ`, one behavior each, `// Given`, `// When`, `// Then` sections.
+- Reuse fixtures; `TEST_P` or tables for many inputs; `static_assert` for type properties.
+- Cover normal, empty, boundary (below, at, above), malformed, repeated use and cleanup.
+- GoogleTest: no underscores in suite or test names; `ASSERT_*` returns early, so cleanup belongs in RAII or `TearDown`. Replay saved fuzz inputs in CI.
+- Test the public API, not `detail`. Checks must stay active in Release.
+- Deterministic seeds, print failing input. Coordinate threads with latches or barriers, never sleeps.
+- Interchangeable implementations share a contract test. Libraries: clean `find_package` consumer, headers compile alone, header-only links two translation units.
+- Network tests are opt-in. Never silence warnings or loosen tolerance to pass.
+- Keep the project's coverage target.
 
-Return commands, failures before and after, passed test counts and checks skipped with concrete reasons.
-
+Run the focused test, then the suite, then the project's ASan/UBSan and lint configurations; TSan separately. Zero tests discovered is a failure. Report commands, pass counts and skips with reasons.

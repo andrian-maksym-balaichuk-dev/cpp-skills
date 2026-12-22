@@ -1,22 +1,55 @@
 ---
 name: cpp-code
-description: "Write or refactor idiomatic C++ in an existing codebase. Use for naming, interfaces, file layout, ownership and maintainability."
+description: "Use when writing C++: match the repo's style, house defaults only where it has none. Naming, files, ownership, enums, errors, modern C++."
 ---
 
-# C++ Implementation
+# C++ Code
 
-Read the closest AGENTS.md, build target, formatter, tidy rules and two neighboring units with tests. Report conflicts only if they affect the change. The project's public contract and local rules win. Keep its minimum standard. A C++17 library must still compile for C++17 consumers.
+The repo's style wins (`budget`): AGENTS.md, `.clang-format`, `.clang-tidy`, neighboring code. Everything below is the default for new projects or where the repo has no precedent. Keep the project's minimum standard. If it has no style files, offer the ones in `assets/`.
 
-## Fit the surrounding code
+## Files
+- App: `src/<module>/Unit.h` and `Unit.cpp`. Library: `include/<library>/` public, `src/` private. Test: `UnitTest.cpp`. Add new sources to their target.
+- Only templates, `inline` and `constexpr` bodies in headers. `#pragma once`.
+- Angle includes in blocks: `pch.h` then own header; project; standard. No `using namespace` in headers.
 
-- In a CLI keep private pairs in src/<module>/Unit.h and Unit.cpp. In a packaged library put exported headers in include/<library>/ and private implementation in src/. List new sources in their target. Keep templates, inline and constexpr definitions available to callers.
-- Default to tabs of width 4, Allman braces, 120 columns, indented lowercase namespaces and #pragma once. Use angle includes with required PCH first, own header next, project then standard headers in separate blocks. Run the project's formatter on changed lines.
-- Use PascalCase for files, types, scoped enumerators, named constants and functions. Use verbs or questions for calls, camelCase for parameters and locals, m_ for private data. Encode units in names such as MaxHeightCm. Use braces for control flow and parenthesize compound comparisons.
-- Prefer early exits, const locals, prefix increment and explicit single-argument conversions. Use [[nodiscard]] for meaningful results. Use auto when the initializer communicates the type. Name the invariant before adding a comment. Explain surprising constraints, ownership or units in comments.
+## Names
+| What | Style |
+|---|---|
+| Namespace | lowercase |
+| Type, enumerator, function | PascalCase; functions are verbs or questions |
+| Constant | PascalCase with unit: `MaxHeightCm` |
+| Local, parameter | camelCase |
+| Private member | `m_count` |
 
-## Check the API
+## Layout
+- Tabs (width 4), Allman braces, 120 columns, indented namespaces, `a::b::c`.
+- Braces on every `if`, `for`, `while`, on their own lines; never a loop body on the loop's line.
+- Loop counters and sizes are `std::size_t` where the values allow it.
+- Parenthesise each comparison in a compound condition, and ternary conditions.
 
-Prefer return values and rule-of-zero types. Give each resource one owner. Use unique_ptr for exclusive dynamic ownership and shared_ptr only with a real shared lifetime. For span and string_view, identify the owner and invalidating operations. Return owned storage for escaping results unless lifetime is explicit. Mark noexcept only when failure cannot escape. Map malformed input into the project's error model before narrowing or indexing. Handle every enum value and provide a safe invalid-input path.
+## Functions and interfaces
+- One function, one job; split it when a comment is needed to separate its halves.
+- File-local helpers in an anonymous namespace. Named `constexpr` with brace init, no magic numbers.
+- Guard clauses, early return, no `else` after `return`. Prefix `++i`.
+- `const` on locals and on by-value parameters in definitions. `auto` when the right side shows the type.
+- `[[nodiscard]]` on results that matter, `explicit` single-argument constructors, `noexcept` on moves, `swap` and functions that cannot fail. `constexpr` where compile-time evaluation is possible.
+- Return values, not out-parameters. `std::span` / `std::string_view` for read-only input.
 
-Build changed targets, compile affected headers in isolation and exercise public behavior. Return the changed contract, validation and remaining limitations.
+## Ownership
+- RAII, no naked `new`/`delete`. `unique_ptr` owns; raw pointer or reference observes; `shared_ptr` only for real shared lifetime.
+- Rule of zero; otherwise all five. A stored view needs a stated lifetime and invalidating operation.
 
+## Enums and errors
+- `enum class`, with `Unknown` or `None` when no answer is valid. List every enumerator (`-Wswitch-enum` flags a missing one despite `default:`); `default:` asserts and returns the safe value. Mark `[[fallthrough]]`.
+- Expected failure is a value (`optional`, `expected`); unexpected failure throws. Destructors never throw. `assert` is for programmer errors, never input validation.
+- Validate external input before narrowing or indexing.
+
+## Output
+C++23: `std::print`/`println`. Older standards: what the project already uses (`iostream`; `std::format` from C++20).
+
+## Modern C++ (when the standard allows)
+ranges over raw search loops, `std::format`, `span`, `expected`, concepts over SFINAE, `std::numbers`, defaulted `<=>`.
+
+Format with the repo's formatter, not by hand.
+
+Unknown bug: `debugging` first. Speed work: `cpp-performance` baseline first. Types and splitting: `cpp-design`. Comments: `code-comments`. Before done: `verify`.
