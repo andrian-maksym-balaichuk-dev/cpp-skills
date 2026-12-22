@@ -16,17 +16,24 @@ Narrow by path and type first; read only matching ranges.
 | In another revision | `git grep -n 'Name' <rev> -- src` |
 | Commits adding or removing a string | `git log -S'Name' --oneline` |
 | Commits whose diff matches regex | `git log -G'regex' --oneline` |
-| History of a function | `git log -L :Name:path/File.cpp` |
+| History of lines | `git log -L 10,30:path/File.cpp` |
 | History across renames | `git log --follow --oneline -- path` |
 | Who changed lines | `git blame -w -C -L 10,30 path` |
 | By message or author | `git log --grep='x' --author='y' --oneline` |
 | Branches containing a commit | `git branch -a --contains <sha>` |
 | Lost commit | `git reflog` |
 
-Find the breaking commit:
+`-L :Name:file` misses indented functions, so use line numbers.
+
+Find the breaking commit with a script kept outside the tree (`/tmp/check.sh`):
+```bash
+cmake --build build || exit 125        # 125 = skip
+ctest --test-dir build -N -R Name | grep -q "Total Tests: 0" && exit 125
+ctest --test-dir build -R Name
+```
 ```bash
 git bisect start <bad> <good>
-git bisect run sh -c 'cmake --build build || exit 125; ctest --test-dir build --no-tests=error -R Name'
+git bisect run sh /tmp/check.sh
 git bisect reset
 ```
-The test must exist at both ends, else use a repro script kept outside the tree; confirm it passes on `<good>` and fails on `<bad>` first. Bisect needs a clean tree; use a worktree otherwise.
+A missing test must skip, not pass or fail. Confirm the script passes on `<good>` and fails on `<bad>`. Add `--first-parent` to blame a merge. Bisect needs a clean tree or a worktree.
