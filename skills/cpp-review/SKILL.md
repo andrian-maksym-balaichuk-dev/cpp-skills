@@ -1,20 +1,20 @@
 ---
 name: cpp-review
-description: "Review C++ diffs for correctness and operational risk. Use for pull requests, pre-merge audits and evidence-based verification."
+description: "Use when reviewing a C++ diff, branch or pull request for bugs, lifetime, races, API breaks or missing tests before merge."
+effort: high
 ---
 
 # C++ Review
 
-Read the diff and relevant callers, target flags, tests, ownership declarations and project instructions. Stay read-only for a review request. For an implementation task, fix confirmed issues within scope and rerun checks.
+Read the diff, its callers, compile flags, tests and project rules. A review is read-only unless fixes were requested.
 
-Follow execution from external input through conversion, mutation, callbacks and destruction. Check these failure modes in order:
+Follow external input through conversion, mutation, callbacks and destruction. Check in order:
 
-1. Invalid ranges, overflow before widening, signed conversions, out-of-bounds accesses and invalid enum values.
-2. Borrowed objects surviving owners, vector reallocation, moved-from states, exception paths, cancellation and partial initialization.
-3. Locks around callbacks, deadlock ordering, races, worker shutdown, thread-local reuse and publication of results.
-4. Changed API, minimum standard, exported targets, binary layout, serialized data and error semantics.
-5. Unbounded allocations, copied buffers, N+1 operations and hidden I/O. Label performance hypotheses until measured.
-6. Missing tests that permit a specific regression. Apply formatting feedback only when tied to local rules.
+1. Ranges, overflow before widening, signed conversion, out of bounds, invalid enum values.
+2. Dangling views, reallocation invalidation, use after move, exception paths, partial construction, cancellation.
+3. Races, lock order, callbacks under lock, shutdown, thread-local reuse.
+4. API, minimum standard, exports, ABI, serialized data, error semantics.
+5. Unbounded allocation, needless copies, N+1 work, hidden I/O. Label unmeasured performance claims as hypotheses.
+6. Missing test that would let a specific regression through.
 
-Lead with findings ordered by impact. For each provide file and line, triggering input or interleaving, observable consequence, smallest fix and a regression test. Distinguish verified failures from hypotheses. If no findings remain, state what was checked and residual risk. Avoid manufacturing issues to fill a list.
-
+Report findings by impact: `file:line`, triggering input or interleaving, consequence, smallest fix, test. Separate verified from suspected. No findings: say what was checked and what risk remains. Do not pad the list. Style only when a local rule is broken.

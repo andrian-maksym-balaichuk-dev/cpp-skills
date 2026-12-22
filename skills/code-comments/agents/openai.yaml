@@ -1,0 +1,4 @@
+interface:
+  display_name: "Code Comments"
+  short_description: "Comment only what code cannot show"
+  default_prompt: "Use $code-comments on this task and follow the project conventions."

@@ -1,4 +1,6 @@
+#include <algorithm>
 #include <cstddef>
+#include <exception>
 #include <iostream>
 #include <memory_resource>
 #include <vector>
@@ -18,10 +20,7 @@ namespace
 			auto* storage = std::pmr::new_delete_resource()->allocate(bytes, alignment);
 			++Calls;
 			Live += bytes;
-			if (Live > Peak)
-			{
-				Peak = Live;
-			}
+			Peak = std::max(Peak, Live);
 			return storage;
 		}
 
@@ -31,7 +30,7 @@ namespace
 			Live -= bytes;
 		}
 
-		bool do_is_equal(const std::pmr::memory_resource& other) const noexcept override
+		[[nodiscard]] bool do_is_equal(const std::pmr::memory_resource& other) const noexcept override
 		{
 			return this == &other;
 		}
@@ -48,15 +47,11 @@ namespace
 			{
 				values.reserve(Count);
 			}
-			for (int i = 0; i < Count; ++i)
-			{
-				values.push_back(i);
-			}
+			for (int i = 0; i < Count; ++i) { values.push_back(i); }
 			const auto bytes = meter.Live;
 			values.clear();
 			valid = values.empty() && (bytes >= Count * sizeof(int)) && (meter.Live == bytes);
-			std::cout << (reserve ? "reserved" : "growing") << ',' << meter.Calls << ',' << meter.Peak
-			          << ',' << meter.Live;
+			std::cout << (reserve ? "reserved" : "growing") << ',' << meter.Calls << ',' << meter.Peak << ',' << meter.Live;
 		}
 		std::cout << ',' << meter.Live << '\n';
 		return valid && (meter.Live == 0);
@@ -65,6 +60,14 @@ namespace
 
 int main()
 {
-	std::cout << "strategy,calls,peak_bytes,after_clear_bytes,after_destroy_bytes\n";
-	return (Run(false) && Run(true)) ? 0 : 1;
+	try
+	{
+		std::cout << "strategy,calls,peak_bytes,after_clear_bytes,after_destroy_bytes\n";
+		return (Run(false) && Run(true)) ? 0 : 1;
+	}
+	catch (const std::exception& error)
+	{
+		std::cerr << error.what() << '\n';
+		return 1;
+	}
 }

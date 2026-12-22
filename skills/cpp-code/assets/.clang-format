@@ -1,0 +1,134 @@
+
+BasedOnStyle: LLVM
+IncludeCategories:
+  - Regex: '^[<"]pch\.h[>"]'
+    Priority: -1
+  - Regex: '.*'
+    Priority: 1
+FixNamespaceComments: false
+IncludeBlocks: Preserve
+
+TabWidth: 4
+
+IndentWidth: 4
+
+UseTab: ForIndentation
+
+Language: Cpp
+
+Standard: Auto
+
+RequiresClausePosition: WithPreceding
+IndentRequiresClause: false
+
+PointerAlignment: Left
+
+AccessModifierOffset: -4
+
+AlignAfterOpenBracket: AlwaysBreak
+
+AlignConsecutiveAssignments: false
+
+AlignOperands: false
+
+AlignTrailingComments: true
+
+AllowAllParametersOfDeclarationOnNextLine: false
+
+AllowShortBlocksOnASingleLine: Always
+
+AllowShortCaseLabelsOnASingleLine: true
+
+AllowShortFunctionsOnASingleLine: Empty
+
+AllowShortIfStatementsOnASingleLine: false
+
+AllowShortLoopsOnASingleLine: true
+
+AlwaysBreakBeforeMultilineStrings: false
+
+BreakTemplateDeclarations: Leave
+
+SpaceAfterTemplateKeyword: true
+
+BinPackParameters: false
+
+BraceWrapping:
+  AfterClass: true
+  AfterControlStatement: true
+  AfterEnum: true
+  AfterFunction: true
+  AfterNamespace: true
+  AfterStruct: true
+  AfterUnion: true
+  BeforeCatch: true
+  BeforeElse: true
+  SplitEmptyFunction: false
+  SplitEmptyNamespace: false
+  SplitEmptyRecord: false
+
+BreakBeforeBinaryOperators: None
+
+BreakBeforeBraces: Custom
+
+BreakBeforeTernaryOperators: false
+
+BreakConstructorInitializersBeforeComma: false
+
+ColumnLimit: 120
+
+CommentPragmas: ''
+
+ConstructorInitializerAllOnOneLineOrOnePerLine: false
+
+ConstructorInitializerIndentWidth: 0
+
+ContinuationIndentWidth: 4
+
+BreakInheritanceList: BeforeColon
+
+Cpp11BracedListStyle: false
+
+IndentCaseLabels: false
+
+MaxEmptyLinesToKeep: 2
+
+NamespaceIndentation: All
+
+ObjCSpaceAfterProperty: true
+
+ObjCSpaceBeforeProtocolList: true
+
+PenaltyBreakBeforeFirstCallParameter: 100
+
+PenaltyBreakComment: 100
+
+PenaltyBreakAssignment: 1
+
+PenaltyBreakFirstLessLess: 0
+
+PenaltyBreakString: 100
+
+PenaltyExcessCharacter: 1
+
+PenaltyReturnTypeOnItsOwnLine: 20
+
+SpaceAfterCStyleCast: false
+
+SpaceBeforeAssignmentOperators: true
+
+SpaceBeforeParens: ControlStatements
+
+SpaceInEmptyParentheses: false
+
+SpacesBeforeTrailingComments: 1
+
+SpacesInAngles: false
+
+SpacesInCStyleCastParentheses: false
+
+SpacesInContainerLiterals: false
+
+SpacesInParentheses: false
+
+SpacesInSquareBrackets: false

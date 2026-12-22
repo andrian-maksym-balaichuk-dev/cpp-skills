@@ -1,0 +1,4 @@
+interface:
+  display_name: "Verify"
+  short_description: "Build, test and check before done"
+  default_prompt: "Use $verify on this task and follow the project conventions."

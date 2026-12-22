@@ -1,17 +1,17 @@
 ---
 name: cpp-performance
-description: "Benchmark and optimize C++ hot paths reproducibly. Use for latency regressions, graph search, cache effects, build times or throughput."
+description: "Use when C++ is slow or must get faster: latency or throughput regressions, hot paths, cache effects, build time, benchmarks."
+effort: high
 ---
 
 # C++ Performance
 
-Define the user-visible metric and a correctness oracle first. Record compiler, flags, CPU, OS, revision, input seed and cache state. Keep different providers, input sizes and cold versus warm paths separate.
+Define the user-visible metric and a correctness oracle first. Record compiler, flags, CPU, OS, revision, input seed and cache state. Keep cold/warm and input sizes separate.
 
-1. Reproduce in Release with comparable symbols and diagnostics. Profile before editing. Distinguish algorithmic work (edges visited, processes started) from cost per operation. Separate I/O, setup and teardown from the timed loop unless they belong to the requested metric.
-2. Propose a mechanism and a falsifier. Example: reserving the final capacity should remove growth allocations. Verify with allocation counts and peak memory. A smaller time alone does not establish the cause.
-3. Precompute deterministic inputs. Use steady_clock or the local harness. Batch short operations, consume outputs and inspect optimized code if elimination is plausible. Warm up separately. Interleave baseline and candidate in balanced order across independent rounds. Keep raw samples and report median, dispersion, sample count and units. Treat differences within noise as inconclusive.
-4. Check equivalence on each workload. For routing compare reachability, legal turns, vehicle limits, endpoint validity and cost against a small reference solver. Equal-cost alternatives may legitimately differ in geometry. For build tools compare artifacts and actual subprocesses.
-5. Check memory cost and tail cases. Run a small input and a pathological case. Report regressions separately even when aggregate time improves. Never claim a general speedup from one machine.
+1. Reproduce in Release with symbols. Profile before editing. Separate amount of work (items visited, processes started) from cost per item. Keep setup, I/O and teardown out of the timed region unless they are the metric.
+2. State a mechanism and what would disprove it. Verify it directly (allocation counts, counters), not only by time.
+3. Fixed inputs, `steady_clock` or the project harness, consume outputs, warm up, interleave baseline and candidate over several rounds. Keep raw samples; report median, spread, count, units. A difference within noise is inconclusive.
+4. Prove outputs are equivalent for every workload, against a simple reference when possible.
+5. Check memory, tail latency and a pathological input. Report regressions even if the average improves.
 
-Return a reproducible command, environment, per-case results, correctness evidence and a keep/revert decision. Skip timing thresholds in shared CI unless the project has a controlled runner.
-
+Return the command, environment, per-case results, correctness evidence and keep or revert. One machine does not prove a general speedup. No timing thresholds on shared CI.
