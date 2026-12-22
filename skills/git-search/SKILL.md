@@ -27,7 +27,8 @@ Narrow by path and type first; read only matching ranges.
 
 Find the breaking commit with a script kept outside the tree (`/tmp/check.sh`):
 ```bash
-cmake --build build || exit 125        # 125 = skip
+cmake -S . -B build >/dev/null || exit 125   # 125 = skip
+cmake --build build || exit 125
 ctest --test-dir build -N -R Name | grep -q "Total Tests: 0" && exit 125
 ctest --test-dir build -R Name
 ```
